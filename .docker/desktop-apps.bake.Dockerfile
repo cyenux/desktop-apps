@@ -120,6 +120,8 @@ FROM core-base AS desktop-linux
         --input=/desktopeditors/fonts \
         --input=/core-fonts \
         --allfonts=/desktopeditors/converter/AllFonts.js \
+        --allfonts-web=/desktopeditors/editors/sdkjs/common/AllFonts.js \
+        --output-web=/desktopeditors/editors/fonts \
         --selection=/desktopeditors/converter/font_selection.bin 
     
     RUN /desktopeditors/converter/allthemesgen \
