@@ -120,76 +120,12 @@ Compression=lzma2/ultra64
 LZMAUseSeparateProcess=yes
 
 [Languages]
-#ifdef _EuroOffice
 Name: en; MessagesFile: compiler:Default.isl;
-Name: ru; MessagesFile: compiler:Languages\Russian.isl;
-#else
-Name: ru; MessagesFile: compiler:Languages\Russian.isl;
-Name: en; MessagesFile: compiler:Default.isl;
-#endif
-Name: bg; MessagesFile: compiler:Languages\Bulgarian.isl;
-Name: ca; MessagesFile: compiler:Languages\Catalan.isl;
-Name: cs; MessagesFile: compiler:Languages\Czech.isl;
-Name: el; MessagesFile: compiler:Languages\Greek.isl;
-;Name: et; MessagesFile: compiler:Languages\Estonian.isl;
-Name: fi; MessagesFile: compiler:Languages\Finnish.isl;
-;Name: lt; MessagesFile: compiler:Languages\Lithuanian.isl;
-Name: lo; MessagesFile: compiler:Default.isl;
-Name: nl; MessagesFile: compiler:Languages\Dutch.isl;
-Name: de; MessagesFile: compiler:Languages\German.isl;
-Name: fr; MessagesFile: compiler:Languages\French.isl;
-Name: es; MessagesFile: compiler:Languages\Spanish.isl;
-Name: pt_BR; MessagesFile: compiler:Languages\BrazilianPortuguese.isl;
-Name: pt_PT; MessagesFile: compiler:Languages\Portuguese.isl;
 Name: id; MessagesFile: compiler:Languages\Indonesian.isl;
-Name: it_IT; MessagesFile: compiler:Languages\Italian.isl;
-Name: pl; MessagesFile: compiler:Languages\Polish.isl;
-Name: ro; MessagesFile: compiler:Languages\Romanian.isl;
-Name: sk; MessagesFile: compiler:Languages\Slovak.isl;
-Name: sl; MessagesFile: compiler:Languages\Slovenian.isl;
-Name: sv; MessagesFile: compiler:Languages\Swedish.isl;
-Name: tr; MessagesFile: compiler:Languages\Turkish.isl;
-#if Int(DecodeVer(PREPROCVER,1)) < 6
-Name: vi; MessagesFile: compiler:Languages\Vietnamese.islu;
-Name: hy_AM; MessagesFile: compiler:Languages\Armenian.islu;
-#else
-Name: vi; MessagesFile: compiler:Languages\Vietnamese.isl;
-Name: hy_AM; MessagesFile: compiler:Languages\Armenian.isl;
-#endif
-Name: zh_CN; MessagesFile: compiler:Languages\ChineseSimplified.isl;
-;Name: hy_AM; MessagesFile: compiler:Languages\Armenian.islu;
-;Name: hr; MessagesFile: compiler:Languages\Croatian.isl;
-Name: da; MessagesFile: compiler:Languages\Danish.isl;
-;Name: hi; MessagesFile: compiler:Languages\Hindi.islu;
-Name: hu; MessagesFile: compiler:Languages\Hungarian.isl;
-;Name: ga_IE; MessagesFile: compiler:Default.isl;
-Name: ja; MessagesFile: compiler:Languages\Japanese.isl;
-Name: ko; MessagesFile: compiler:Languages\Korean.isl;
-Name: lv; MessagesFile: compiler:Languages\Latvian.isl;
-Name: no; MessagesFile: compiler:Languages\Norwegian.isl;
-Name: uk; MessagesFile: compiler:Languages\Ukrainian.isl;
-Name: be; MessagesFile: compiler:Languages\Belarusian.isl;
-Name: gl; MessagesFile: compiler:Languages\Galician.isl;
-Name: si; MessagesFile: compiler:Languages\Sinhala.islu;
-Name: zh_TW; MessagesFile: compiler:Languages\ChineseTraditional.isl;
-Name: ar_SA; MessagesFile: compiler:Languages\Arabic.isl;
-Name: sr_Latn_RS; MessagesFile: compiler:Languages\SerbianLatin.isl;
-Name: sr_Cyrl_RS; MessagesFile: compiler:Languages\SerbianCyrillic.isl;
-Name: en_GB; MessagesFile: compiler:Languages\EnglishBritish.isl;
-Name: he; MessagesFile: compiler:Languages\Hebrew.isl;
-Name: sq; MessagesFile: compiler:Languages\Albanian.isl;
-#if Ver >= EncodeVer(6,1,1)
-Name: ur; MessagesFile: compiler:Languages\Urdu.isl;
-#endif
 
 [LangOptions]
 en.LanguageName=English (United States)
-lo.LanguageName=ພາສາລາວ
-;ga_IE.LanguageName=Gaeilge
-ar_SA.LanguageName=الْعَرَبِيَّة
-#if Ver >= EncodeVer(6,1,1)
-ur.RightToLeft=yes
-#endif
+id.LanguageName=Bahasa Indonesia
 
 [CustomMessages]
 #include '_messages.iss'

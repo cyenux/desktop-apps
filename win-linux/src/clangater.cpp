@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 #include "clangater.h"
@@ -264,53 +265,7 @@ private:
 
     QVector<std::pair<QString, std::pair<QString, QString>>> m_langs{
         {"en-US", {"English (United States)", ""}},
-        {"en-GB", {"English (United Kingdom)", ""}},
-        {"ru-RU", {"Русский", "Russian"}},
-        {"de-DE", {"Deutsch", "German"}},
-        {"fr-FR", {"Français", "French"}},
-        {"es-ES", {"Español", "Spanish"}},
-        {"sk-SK", {"Slovenčina", "Slovak"}},
-        {"cs-CZ", {"Čeština", "Czech"}},
-        {"it-IT", {"Italiano", "Italian"}},
-        {"pt-PT", {"Português (Portugal)", "Portuguese (Portugal)"}},
-        {"pt-BR", {"Português Brasileiro", "Portuguese (Brazil)"}}
-        ,{"pl-PL", {"Polski", "Polish"}}
-        ,{"zh-CN", {"简体中文", "Chinese (Simplified)"}}
-        ,{"zh-TW", {"繁體中文", "Chinese (Traditional)"}}
-        ,{"ca-ES", {"Català", "Catalan"}}
-        ,{"da-DK", {"Dansk", "Danish"}}
-        ,{"el-GR", {"Ελληνικά", "Greek"}}
-//        ,{"et-EE", "Eesti"}
-        ,{"fi-FI", {"Suomi", "Finnish"}}
-//        ,{"ga-IE", {"Gaeilge", "Galego"}}
-        ,{"he-IL", {"עברית", "Hebrew"}}
-//        ,{"hi-IN", "हिन्दी"}
-//        ,{"hr-HR", "Hrvatska"}
-        ,{"hu-HU", {"Magyar", "Hungarian"}}
-        ,{"hy-AM", {"Հայերեն", "Armenian"}}
-        ,{"id-ID", {"Indonesian", "Indonesian"}}
-        ,{"no-NO", {"Norsk", "Norwegian"}}
-        ,{"ro-RO", {"Romanian", "Romanian"}}
-        ,{"sl-SI", {"Slovene", "Slovenian"}}
-        ,{"sq-AL", {"Shqip", "Albanian"}}
-        ,{"sv-SE", {"Svenska", "Swedish"}}
-        ,{"tr-TR", {"Türkçe", "Turkish"}}
-        ,{"ja-JP", {"日本語", "Japanese"}}
-        ,{"ko-KR", {"한국어", "Korean"}}
-        ,{"bg-BG", {"Български", "Bulgarian"}}
-        ,{"nl-NL", {"Nederlands", "Dutch"}}
-        ,{"vi-VN", {"Tiếng Việt", "Vietnamese"}}
-        ,{"lv-LV", {"Latviešu valoda", "Latvian"}}
-//        ,{"lt-LT", "Lietuvių kalba"}
-        ,{"be-BY", {"Беларуская мова", "Belarusian"}}
-        ,{"uk-UA", {"Украї́нська мо́ва", "Ukrainian"}}
-        ,{"ur-PK", {"اردو", "Urdu"}}
-        ,{"lo-LA", {"ພາສາລາວ", "Lao"}}
-        ,{"gl-ES", {"Galego", "Galego"}}
-        ,{"si-LK", {"සිංහල", "Sinhala (Sri Lanka)"}}
-        ,{"ar-SA", {"اَلْعَرَبِيَّة", "Arabic"}}
-        ,{"sr-Latn-RS", {"Srpski (Latin)", "Serbian (Latin)"}}
-        ,{"sr-Cyrl-RS", {"Српски (Ћирилица)", "Serbian (Cyrillic)"}}
+        {"id-ID", {"Bahasa Indonesia", "Indonesian"}}
     };
 };
 

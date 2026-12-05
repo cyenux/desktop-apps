@@ -263,12 +263,12 @@
     </message>
     <message>
         <source>OFORM Document (*.oform)</source>
-        <translation type="vanished">ONLYOFFICE Fillable Online Form (*.oform)</translation>
+        <translation type="vanished">Halo Office Fillable Online Form (*.oform)</translation>
     </message>
     <message>
         <location filename="../src/components/cfiledialog.cpp" line="83"/>
         <source>DOCXF Document (*.docxf)</source>
-        <translation>ONLYOFFICE Form Template (*.docxf)</translation>
+        <translation>Halo Office Form Template (*.docxf)</translation>
     </message>
     <message>
         <location filename="../src/components/cfiledialog.cpp" line="85"/>
@@ -334,7 +334,7 @@
     </message>
     <message>
         <location filename="../src/components/cfiledialog.cpp" line="82"/>
-        <source>ONLYOFFICE Form Document (*.pdf)</source>
+        <source>Halo Office Form Document (*.pdf)</source>
         <translation>PDF Form (*.pdf)</translation>
     </message>
     <message>

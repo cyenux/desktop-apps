@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 //
 //  ASCLinguist.m
@@ -146,53 +147,7 @@ static BOOL uiLayoutDirectionRTL = NO;
 + (NSDictionary *)availableLanguages {
     return @{
         @"en-US": @{@"name": @"English (United States)", @"enname": @""},
-        @"en-GB": @{@"name": @"English (United Kingdom)", @"enname": @""},
-        @"ru": @{@"name": @"Русский", @"enname": @"Russian"},
-        @"de": @{@"name": @"Deutsch", @"enname": @"German"},
-        @"fr": @{@"name": @"Français", @"enname": @"French"},
-        @"es": @{@"name": @"Español", @"enname": @"Spanish"},
-        @"it": @{@"name": @"Italiano", @"enname": @"Italian"},
-        @"pt-BR": @{@"name": @"Português Brasileiro", @"enname": @"Portuguese (Brazil)"},
-        @"pt-PT": @{@"name": @"Português (Portugal)", @"enname": @"Portuguese (Portugal)"},
-        @"zh-CN": @{@"name": @"简体中文", @"enname": @"Chinese (Simplified)"},
-        @"zh-TW": @{@"name": @"繁體中文", @"enname": @"Chinese (Traditional)"},
-        @"sk-SK": @{@"name": @"Slovenčina", @"enname": @"Slovak"},
-        @"cs-CZ": @{@"name": @"Čeština", @"enname": @"Czech"},
-        @"pl-PL": @{@"name": @"Polski", @"enname":@"Polish"},
-        @"ca-ES": @{@"name": @"Català", @"enname": @"Catalan"},
-        @"da-DK": @{@"name": @"Dansk", @"enname": @"Danish"},
-        @"el-GR": @{@"name": @"Ελληνικά", @"enname": @"Greek"},
-        // @"et-EE": @"Eesti",
-        @"fi-FI": @{@"name": @"Suomi", @"enname": @"Finnish"},
-        // @"ga-IE": @"Gaeilge",
-        // @"hi-IN": @"हिन्दी",
-        // @"hr-HR": @"Hrvatska",
-        @"hu-HU": @{@"name": @"Magyar", @"enname": @"Hungarian"},
-        @"hy-AM": @{@"name": @"Հայերեն", @"enname": @"Armenian"},
-        @"id-ID": @{@"name": @"Indonesian", @"enname": @"Indonesian"},
-        @"no-NO": @{@"name": @"Norsk", @"enname": @"Norwegian"},
-        @"ro-RO": @{@"name": @"Romanian", @"enname": @"Romanian"},
-        @"sl-SI": @{@"name": @"Slovene", @"enname": @"Slovenian"},
-        @"sv-SE": @{@"name": @"Svenska", @"enname": @"Swedish"},
-        @"sr-Latn-RS": @{@"name": @"Srpski (Latin)", @"enname": @"Serbian (Latin)"},
-        @"sr-Cyrl-RS": @{@"name": @"Српски (ћирилица)", @"enname": @"Serbian (Cyrillic)"},
-        @"tr-TR": @{@"name": @"Türkçe", @"enname": @"Turkish"},
-        @"ja-JP": @{@"name": @"日本語", @"enname": @"Japanese"},
-        @"ko-KR": @{@"name": @"한국어", @"enname": @"Korean"},
-        @"bg-BG": @{@"name": @"Български", @"enname": @"Bulgarian"},
-        @"nl-NL": @{@"name": @"Nederlands", @"enname": @"Dutch"},
-        @"vi-VN": @{@"name": @"Tiếng Việt", @"enname": @"Vietnamese"},
-        @"lv-LV": @{@"name": @"Latviešu valoda", @"enname": @"Latvian"},
-        // @"lt-LT": @"Lietuvių kalba",
-        @"be-BY": @{@"name": @"Беларуская мова", @"enname": @"Belarusian"},
-        @"uk-UA": @{@"name": @"Украї́нська мо́ва", @"enname": @"Ukrainian"},
-        @"lo-LA": @{@"name": @"ພາສາລາວ", @"enname": @"Lao"},
-        @"gl-ES": @{@"name": @"Galego", @"enname": @"Galego"},
-        @"si-LK": @{@"name": @"සිංහල", @"enname": @"Sinhala (Sri Lanka)"},
-        @"ar-SA": @{@"name": @"اَلْعَرَبِيَّة", @"enname": @"Arabic"},
-        @"sq-AL": @{@"name": @"Shqip", @"enname": @"Albanian"},
-        @"he-IL": @{@"name": @"עברית", @"enname": @"Hebrew"},
-        @"ur-PK": @{@"name": @"اردو", @"enname": @"Urdu"}
+        @"id-ID": @{@"name": @"Bahasa Indonesia", @"enname": @"Indonesian"}
     };
 }
 
