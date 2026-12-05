@@ -52,6 +52,7 @@ dsa_priv.pem
 Gemfile.lock
 package-lock.json
 macos/build
+macos/DerivedData/
 macos/fastlane/node_modules
 macos/fastlane/README.md
 macos/fastlane/report.xml

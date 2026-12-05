@@ -7,8 +7,8 @@
 /* Class = "NSMenuItem"; title = "Customize Toolbar…"; ObjectID = "1UK-8n-QPP"; */
 "1UK-8n-QPP.title" = "Kustomisasi Bilah Alat…";
 
-/* Class = "NSMenuItem"; title = "ONLYOFFICE"; ObjectID = "1Xt-HY-uBw"; */
-"1Xt-HY-uBw.title" = "ONLYOFFICE";
+/* Class = "NSMenuItem"; title = "Halo Office"; ObjectID = "1Xt-HY-uBw"; */
+"1Xt-HY-uBw.title" = "Halo Office";
 
 /* Class = "NSMenuItem"; title = "Raise"; ObjectID = "2h7-ER-AoG"; */
 "2h7-ER-AoG.title" = "Naikkan";
@@ -31,11 +31,11 @@
 /* Class = "NSMenuItem"; title = "License Agreement"; ObjectID = "4et-TX-a4m"; */
 "4et-TX-a4m.title" = "Perjanjian Lisensi";
 
-/* Class = "NSMenuItem"; title = "Quit ONLYOFFICE"; ObjectID = "4sb-4s-VLi"; */
-"4sb-4s-VLi.title" = "Keluar ONLYOFFICE";
+/* Class = "NSMenuItem"; title = "Quit Halo Office"; ObjectID = "4sb-4s-VLi"; */
+"4sb-4s-VLi.title" = "Keluar Halo Office";
 
-/* Class = "NSMenuItem"; title = "About ONLYOFFICE"; ObjectID = "5kV-Vb-QxS"; */
-"5kV-Vb-QxS.title" = "Tentang ONLYOFFICE";
+/* Class = "NSMenuItem"; title = "About Halo Office"; ObjectID = "5kV-Vb-QxS"; */
+"5kV-Vb-QxS.title" = "Tentang Halo Office";
 
 /* Class = "NSMenuItem"; title = "Edit"; ObjectID = "5QF-Oa-p0T"; */
 "5QF-Oa-p0T.title" = "Edit";
@@ -148,9 +148,6 @@
 /* Class = "NSMenu"; title = "Substitutions"; ObjectID = "FeM-D8-WVr"; */
 "FeM-D8-WVr.title" = "Substitusi";
 
-/* Class = "NSMenuItem"; title = "Product Help"; ObjectID = "FKE-Sm-Kum"; */
-"FKE-Sm-Kum.title" = "Bantuan Produk";
-
 /* Class = "NSTextFieldCell"; title = "User Name"; ObjectID = "FoF-wl-Dxi"; */
 "FoF-wl-Dxi.title" = "Nama Pengguna";
 
@@ -214,8 +211,8 @@
 /* Class = "NSMenu"; title = "Baseline"; ObjectID = "ijk-EB-dga"; */
 "ijk-EB-dga.title" = "Garis Dasar";
 
-/* Class = "NSWindow"; title = "ONLYOFFICE"; ObjectID = "IQv-IB-iLA"; */
-"IQv-IB-iLA.title" = "ONLYOFFICE";
+/* Class = "NSWindow"; title = "Halo Office"; ObjectID = "IQv-IB-iLA"; */
+"IQv-IB-iLA.title" = "Halo Office";
 
 /* Class = "NSMenuItem"; title = "Justify"; ObjectID = "J5U-5w-g23"; */
 "J5U-5w-g23.title" = "Rata Kanan Kiri";
@@ -235,8 +232,8 @@
 /* Class = "NSMenuItem"; title = "Revert to Saved"; ObjectID = "KaW-ft-85H"; */
 "KaW-ft-85H.title" = "Kembalikan ke Tersimpan";
 
-/* Class = "NSTabViewItem"; label = "ONLYOFFICE"; ObjectID = "kcg-El-49G"; */
-"kcg-El-49G.label" = "ONLYOFFICE";
+/* Class = "NSTabViewItem"; label = "Halo Office"; ObjectID = "kcg-El-49G"; */
+"kcg-El-49G.label" = "Halo Office";
 
 /* Class = "NSMenuItem"; title = "Show All"; ObjectID = "Kd2-mp-pUS"; */
 "Kd2-mp-pUS.title" = "Tampilkan Semua";
@@ -277,8 +274,8 @@
 /* Class = "NSMenuItem"; title = "Loosen"; ObjectID = "ogc-rX-tC1"; */
 "ogc-rX-tC1.title" = "Longgarkan";
 
-/* Class = "NSMenuItem"; title = "Hide ONLYOFFICE"; ObjectID = "Olw-nP-bQN"; */
-"Olw-nP-bQN.title" = "Sembunyikan ONLYOFFICE";
+/* Class = "NSMenuItem"; title = "Hide Halo Office"; ObjectID = "Olw-nP-bQN"; */
+"Olw-nP-bQN.title" = "Sembunyikan Halo Office";
 
 /* Class = "NSMenuItem"; title = "Find Previous"; ObjectID = "OwM-mh-QMV"; */
 "OwM-mh-QMV.title" = "Temukan Sebelumnya";
@@ -358,14 +355,11 @@
 /* Class = "NSMenuItem"; title = "Open Recent"; ObjectID = "tXI-mr-wws"; */
 "tXI-mr-wws.title" = "Buka Terbaru";
 
-/* Class = "NSMenuItem"; title = "Check for Updates…"; ObjectID = "ud7-wC-A79"; */
-"ud7-wC-A79.title" = "Periksa Pembaruan…";
-
 /* Class = "NSMenuItem"; title = "Capitalize"; ObjectID = "UEZ-Bs-lqG"; */
 "UEZ-Bs-lqG.title" = "Kapital";
 
-/* Class = "NSMenu"; title = "ONLYOFFICE"; ObjectID = "uQy-DD-JDr"; */
-"uQy-DD-JDr.title" = "ONLYOFFICE";
+/* Class = "NSMenu"; title = "Halo Office"; ObjectID = "uQy-DD-JDr"; */
+"uQy-DD-JDr.title" = "Halo Office";
 
 /* Class = "NSMenuItem"; title = "Cut"; ObjectID = "uRl-iY-unG"; */
 "uRl-iY-unG.title" = "Potong";

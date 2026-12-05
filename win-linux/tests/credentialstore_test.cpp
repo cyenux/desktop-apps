@@ -1,5 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -41,7 +43,7 @@ TEST_F(CredentialStoreTest, LabelsTheItemWithKeyAndLogin)
     ASSERT_TRUE(CCredentialStore::save("https://cloud.example.com", "alice", "secret"));
 
     ASSERT_EQ(m_service->items.size(), 1);
-    EXPECT_EQ(m_service->items.first().label, "Euro-Office: https://cloud.example.com (alice)");
+    EXPECT_EQ(m_service->items.first().label, "Halo Office: https://cloud.example.com (alice)");
 }
 
 TEST_F(CredentialStoreTest, SavingAgainReplacesTheSecret)

@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 #ifndef VERSION_H
@@ -69,16 +70,16 @@
 # define VER_PRODUCTVERSION_STR     VER_STRING_SHORT
 #endif
 
-#define VER_COMPANYNAME_STR         "Euro-Office\0"
-#define VER_LEGALCOPYRIGHT_STR      "© Ascensio System SIA, Euro-Office contributors " TO_STR(COPYRIGHT_YEAR) ". All rights reserved.\0"
-#define VER_COMPANYDOMAIN_STR       "https://github.com/Euro-Office\0"
+#define VER_COMPANYNAME_STR         "Halo Business\0"
+#define VER_LEGALCOPYRIGHT_STR      "© Ascensio System SIA, Euro-Office contributors, Halo Business " TO_STR(COPYRIGHT_YEAR) ". All rights reserved.\0"
+#define VER_COMPANYDOMAIN_STR       "\0"
 #define ABOUT_COPYRIGHT_STR         VER_LEGALCOPYRIGHT_STR
-#define VER_FILEDESCRIPTION_STR     "Euro-Office Desktop Editors\0"
+#define VER_FILEDESCRIPTION_STR     "Halo Office Desktop Editors\0"
 #define VER_INTERNALNAME_STR        "Desktop Editors\0"
 #define VER_LEGALTRADEMARKS1_STR    "All Rights Reserved\0"
 #define VER_LEGALTRADEMARKS2_STR    VER_LEGALTRADEMARKS1_STR
 #define VER_ORIGINALFILENAME_STR    "documenteditor.exe\0"
-#define VER_PRODUCTNAME_STR         "Euro-Office\0"
+#define VER_PRODUCTNAME_STR         "Halo Office\0"
 
 #define VER_LANG_AND_CHARSET        "040904E4"
 #define VER_LANG_ID                 0x0409

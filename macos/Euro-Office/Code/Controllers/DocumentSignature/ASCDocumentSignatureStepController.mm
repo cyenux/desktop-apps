@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 //
@@ -122,7 +123,7 @@
     switch (nCertValue) {
         case OPEN_SSL_WARNING_ERR: {
             [self showErrorWithTitle:NSLocalizedString(@"Cannot open file of Digital Signature", nil)
-                            subtitle:NSLocalizedString(@"ONLYOFFICE can not open the Digital Signature file. Try opening another file.", nil)];
+                            subtitle:NSLocalizedString(@"Halo Office can not open the Digital Signature file. Try opening another file.", nil)];
             break;
         }
         case OPEN_SSL_WARNING_PASS: {
@@ -161,7 +162,7 @@
     switch (nCertValue) {
         case OPEN_SSL_WARNING_ERR: {
             [self showErrorWithTitle:NSLocalizedString(@"Cannot open file of Private Key", nil)
-                            subtitle:NSLocalizedString(@"ONLYOFFICE can not open the Private Key. Try opening another file.", nil)];
+                            subtitle:NSLocalizedString(@"Halo Office can not open the Private Key. Try opening another file.", nil)];
             break;
         }
         case OPEN_SSL_WARNING_PASS: {

@@ -85,7 +85,7 @@ FROM core-base AS desktop-linux
     ENV PRODUCT_VERSION=${PRODUCT_VERSION}
     ENV BUILD_NUMBER=${BUILD_NUMBER}
     
-    ENV ABOUT_PAGE_APP_NAME="${COMPANY_NAME}"
+    ENV ABOUT_PAGE_APP_NAME="${PRODUCT_NAME}"
 
     # The build tree holds self-built third-party libs (boost, openssl, icu,
     # v8, qt), so it must not be shared across arches/base images: objects
@@ -96,8 +96,8 @@ FROM core-base AS desktop-linux
         --mount=type=cache,target=/ccache,id=ccache \
         export CCACHE_DIR=/ccache && \
         COMPANY_NAME_LOW=$(echo "${COMPANY_NAME}" | tr 'A-Z' 'a-z' | tr ' ' '-') && \
-        PRODUCT_NAME_LOW=$(echo "${PRODUCT_NAME}" | tr 'A-Z' 'a-z' | tr -d ' ') && \
-        PACKAGE_NAME="${COMPANY_NAME_LOW}-${PRODUCT_NAME_LOW}" && \
+        PRODUCT_NAME_LOW=$(echo "${PRODUCT_NAME}" | tr 'A-Z' 'a-z' | tr -s ' ' '-') && \
+        PACKAGE_NAME="${PRODUCT_NAME_LOW}" && \
         if [ -f /core-package/lib/eo-core-targets.cmake ]; then \
             set -- --core-package /core-package; \
         else \

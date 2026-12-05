@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: Euro-Office contributors
+# SPDX-FileCopyrightText: Halo Business
+# Modified by Halo Business, see MODIFICATIONS.txt
 
 cmake_minimum_required(VERSION 3.21)
 
@@ -366,7 +368,7 @@ if(WIN32)
     )
     target_compile_definitions(projicons PRIVATE
         UNICODE _UNICODE
-        APP_USER_MODEL_ID="EuroOffice.Documents.5"
+        APP_USER_MODEL_ID="HaloBusiness.HaloOffice.1"
     )
     target_link_libraries(projicons PRIVATE
         Qt${QT_VERSION_MAJOR}::Widgets

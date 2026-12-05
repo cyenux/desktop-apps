@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 //
@@ -82,7 +83,7 @@ static NSString * const uiThemeWhite                      = @"theme-white";
 static NSString * const uiThemeNight                      = @"theme-night";
 
 // Custom schemes
-static NSString * const kSchemeApp                          = @"oo-office";
+static NSString * const kSchemeApp                          = @"halo-office";
 
 // Analitics
 static NSString * const ASCAnalyticsCategoryApplication     = @"Application";

@@ -1,11 +1,12 @@
 dnl SPDX-FileCopyrightText: Euro-Office contributors
-dnl Modified by Euro-Office contributors, see MODIFICATIONS.txt
-define(`_NAME',M4_COMPANY_NAME)dnl
+dnl SPDX-FileCopyrightText: Halo Business
+dnl Modified by Halo Business, see MODIFICATIONS.txt
+define(`_NAME',M4_PRODUCT_NAME)dnl
 define(`_GENERICNAME',Document Editor)dnl
 define(`_GENERICNAME_ru',Редактор документов)dnl
 define(`_COMMENT',Edit office documents)dnl
 define(`_COMMENT_ru',Редактировать офисные документы)dnl
-define(`_WM_CLASS',M4_COMPANY_NAME)dnl
+define(`_WM_CLASS',M4_PRODUCT_NAME)dnl
 dnl
 define(`_NEW_WORD',New document)dnl
 define(`_NEW_WORD_ar',مستند جديد)dnl

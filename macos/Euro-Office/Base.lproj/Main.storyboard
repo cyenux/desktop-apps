@@ -13,19 +13,14 @@
                 <application id="hnw-xV-0zn" sceneMemberID="viewController">
                     <menu key="mainMenu" title="Main Menu" systemMenu="main" id="AYu-sK-qS6">
                         <items>
-                            <menuItem title="Euro-Office" id="1Xt-HY-uBw">
+                            <menuItem title="Halo Office" id="1Xt-HY-uBw">
                                 <modifierMask key="keyEquivalentModifierMask"/>
-                                <menu key="submenu" title="Euro-Office" systemMenu="apple" id="uQy-DD-JDr">
+                                <menu key="submenu" title="Halo Office" systemMenu="apple" id="uQy-DD-JDr">
                                     <items>
-                                        <menuItem title="About Euro-Office" id="5kV-Vb-QxS">
+                                        <menuItem title="About Halo Office" id="5kV-Vb-QxS">
                                             <modifierMask key="keyEquivalentModifierMask"/>
                                             <connections>
                                                 <action selector="onMenuAbout:" target="Voe-Tx-rLC" id="xuH-Yz-ETx"/>
-                                            </connections>
-                                        </menuItem>
-                                        <menuItem title="Check for Updates…" hidden="YES" keyEquivalent="u" id="ud7-wC-A79">
-                                            <connections>
-                                                <action selector="checkForUpdates:" target="Voe-Tx-rLC" id="Whs-l9-OTO"/>
                                             </connections>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="VOq-y0-SEH"/>
@@ -40,7 +35,7 @@
                                             <menu key="submenu" title="Services" systemMenu="services" id="hz9-B4-Xy5"/>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="4je-JR-u6R"/>
-                                        <menuItem title="Hide Euro-Office" keyEquivalent="h" id="Olw-nP-bQN">
+                                        <menuItem title="Hide Halo Office" keyEquivalent="h" id="Olw-nP-bQN">
                                             <connections>
                                                 <action selector="onMenuHide:" target="Voe-Tx-rLC" id="hC1-e4-RJq"/>
                                             </connections>
@@ -58,7 +53,7 @@
                                             </connections>
                                         </menuItem>
                                         <menuItem isSeparatorItem="YES" id="kCx-OE-vgT"/>
-                                        <menuItem title="Quit Euro-Office" keyEquivalent="q" id="4sb-4s-VLi">
+                                        <menuItem title="Quit Halo Office" keyEquivalent="q" id="4sb-4s-VLi">
                                             <connections>
                                                 <action selector="onMenuQuit:" target="Voe-Tx-rLC" id="YXV-9l-jlp"/>
                                             </connections>
@@ -680,12 +675,6 @@
                                                 <action selector="onMenuEULA:" target="Voe-Tx-rLC" id="2lA-bI-nm9"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem isSeparatorItem="YES" id="wdG-cl-JBn"/>
-                                        <menuItem title="Product Help" hidden="YES" enabled="NO" keyEquivalent="?" id="FKE-Sm-Kum">
-                                            <connections>
-                                                <action selector="onShowHelp:" target="Voe-Tx-rLC" id="dwg-r0-5fC"/>
-                                            </connections>
-                                        </menuItem>
                                     </items>
                                 </menu>
                             </menuItem>
@@ -698,7 +687,6 @@
                 <customObject id="Voe-Tx-rLC" customClass="AppDelegate">
                     <connections>
                         <outlet property="eulaMenuItem" destination="4et-TX-a4m" id="R41-98-8ev"/>
-                        <outlet property="updateMenuItem" destination="ud7-wC-A79" id="7yq-Z1-9H2"/>
                     </connections>
                 </customObject>
                 <customObject id="Ady-hI-5gd" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
@@ -709,7 +697,7 @@
         <scene sceneID="R2V-B0-nI4">
             <objects>
                 <windowController storyboardIdentifier="ASCTitleWindowControllerId" id="B8D-0N-5wS" customClass="ASCTitleWindowController" sceneMemberID="viewController">
-                    <window key="window" title="Euro-Office" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" visibleAtLaunch="NO" animationBehavior="default" id="IQv-IB-iLA" customClass="ASCTitleWindow">
+                    <window key="window" title="Halo Office" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" visibleAtLaunch="NO" animationBehavior="default" id="IQv-IB-iLA" customClass="ASCTitleWindow">
                         <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
                         <windowCollectionBehavior key="collectionBehavior" fullScreenPrimary="YES"/>
                         <rect key="contentRect" x="0.0" y="0.0" width="1024" height="540"/>
@@ -1116,7 +1104,7 @@
                                 <rect key="frame" x="0.0" y="0.0" width="1024" height="790"/>
                                 <font key="font" metaFont="system"/>
                                 <tabViewItems>
-                                    <tabViewItem label="Euro-Office" identifier="1CEF624D-9FF3-432B-9967-61361B5BFE8B" id="kcg-El-49G">
+                                    <tabViewItem label="Halo Office" identifier="1CEF624D-9FF3-432B-9967-61361B5BFE8B" id="kcg-El-49G">
                                         <view key="view" id="PUE-XO-znT">
                                             <rect key="frame" x="0.0" y="0.0" width="1024" height="790"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

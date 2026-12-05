@@ -1,12 +1,13 @@
 ﻿# SPDX-FileCopyrightText: Euro-Office contributors
-# Modified by Euro-Office contributors, see MODIFICATIONS.txt
+# SPDX-FileCopyrightText: Halo Business
+# Modified by Halo Business, see MODIFICATIONS.txt
 
 param (
     [System.Version]$Version = "0.0.0.0",
     [string]$Arch = "x64",
     [string]$Target,
-    [string]$CompanyName = "Euro-Office",
-    [string]$ProductName = "DesktopEditors",
+    [string]$CompanyName = "Halo Business",
+    [string]$ProductName = "Halo Office",
     [string]$SourceDir,
     [string]$BuildDir,
     [switch]$Sign,

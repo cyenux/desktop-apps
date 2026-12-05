@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 //
@@ -117,9 +118,9 @@
     }
 
     NSDictionary * appInfo = @{
-                               kRegHelpUrl: @"https://onlyoffice.com/desktopeditors.aspx",
-                               kHelpUrl: @"http://helpcenter.onlyoffice.com/%@ONLYOFFICE-Editors/index.aspx",
-                               kRegistrationPortalUrl: @"https://onlyoffice.com/registration.aspx?desktop=true"
+                               kRegHelpUrl: @"",
+                               kHelpUrl: @"",
+                               kRegistrationPortalUrl: @""
                                };
 
     return appInfo[key];
@@ -255,15 +256,15 @@
                      @"extension"   : @"fb2"
              },
              @(AVS_OFFICESTUDIO_FILE_DOCUMENT_DOCXF): @{
-                     @"description" : NSLocalizedString(@"ONLYOFFICE Document Form Template", nil),
+                     @"description" : NSLocalizedString(@"Halo Office Document Form Template", nil),
                      @"extension"   : @"docxf"
              },
              @(AVS_OFFICESTUDIO_FILE_DOCUMENT_OFORM): @{
-                     @"description" : NSLocalizedString(@"ONLYOFFICE Fillable Online Form", nil),
+                     @"description" : NSLocalizedString(@"Halo Office Fillable Online Form", nil),
                      @"extension"   : @"oform"
              },
              @(AVS_OFFICESTUDIO_FILE_DOCUMENT_OFORM_PDF): @{
-                     @"description" : NSLocalizedString(@"ONLYOFFICE Form Document", nil),
+                     @"description" : NSLocalizedString(@"Halo Office Form Document", nil),
                      @"extension"   : @"pdf"
              },
              @(AVS_OFFICESTUDIO_FILE_IMAGE_PNG): @{

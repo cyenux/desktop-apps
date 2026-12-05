@@ -1,13 +1,14 @@
 # SPDX-FileCopyrightText: Euro-Office contributors
-# Modified by Euro-Office contributors, see MODIFICATIONS.txt
+# SPDX-FileCopyrightText: Halo Business
+# Modified by Halo Business, see MODIFICATIONS.txt
 
 Name: %{_package_name}
 Version: %{_product_version}
 Release: %{_build_number}
-Summary: Desktop editors for text docs, spreadsheets, presentations, PDFs, and PDF forms.
+Summary: Halo Office Desktop Editors — an open-source office suite tailored for Indonesia.
 License: AGPL-3.0-only AND CC-BY-SA-4.0
 Group: Applications/Office
-URL: %{_publisher_url}
+%{?_publisher_url:URL: %{_publisher_url}}
 Vendor: %{_publisher_name}
 Packager: %{_publisher_name}%{?_support_mail: <%{_support_mail}>}
 AutoReq: no
@@ -54,12 +55,8 @@ mkdir -p %{buildroot}
 cp -rt %{buildroot}/ $BUILD_DIR/main/*
 echo "package = rpm" > $OPT_DIR/%{_desktopeditors_prefix}/converter/package.config
 
-%if "%{_company_name}" == "euro-office"
-ln -srf $BIN_DIR/%{_desktopeditors_exec} $BIN_DIR/desktopeditors
-%else
 ETC_DIR=%{buildroot}%{_sysconfdir}
 mkdir -p $ETC_DIR/%{_package_name}
-%endif
 %if "%{_with_help}" == "1"
 cp -rt %{buildroot}/ $BUILD_DIR/help/*
 %endif
@@ -77,14 +74,7 @@ rm -rf "%{buildroot}"
 %if "%{_with_help}" == "1"
 %exclude /opt/%{_desktopeditors_prefix}/editors/web-apps/apps/*/main/resources/help
 %endif
-%if "%{_company_name}" == "euro-office"
-%attr(-, root, root) %{_bindir}/desktopeditors
-%else
-#%attr(755, root, root) %{_bindir}/%{_imageviewer_exec}
-#%attr(755, root, root) %{_bindir}/%{_videoplayer_exec}
-%attr(755, root, root) %{_bindir}/%{_package_name}
 %attr(777, root, root) %{_sysconfdir}/%{_package_name}
-%endif
 
 %if "%{_with_help}" == "1"
 %files help

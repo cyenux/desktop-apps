@@ -1,5 +1,6 @@
 ﻿; SPDX-FileCopyrightText: Euro-Office contributors
-; Modified by Euro-Office contributors, see MODIFICATIONS.txt
+; SPDX-FileCopyrightText: Halo Business
+; Modified by Halo Business, see MODIFICATIONS.txt
 
 ; -- Installer Common --
 
@@ -78,7 +79,7 @@ PrivilegesRequired        =admin
 AppMutex                  ={code:getAppMutex}
 ChangesAssociations       =yes
 ChangesEnvironment        =yes
-SetupMutex                =EuroOffice-DesktopEditors-Setup
+SetupMutex                =HaloBusiness-HaloOffice-Setup
 
 #if Ver < EncodeVer(6,0,0) & ARCH == "x64"
 ArchitecturesAllowed              = x64
@@ -101,7 +102,7 @@ OutputBaseFileName                ={#OUTPUT_FILE}
 SignTool                  =byparam $p
 #endif
 
-SetupIconFile={#BRANDING_DIR}\..\..\win-linux\extras\projicons\res\icons\desktopeditors.ico
+SetupIconFile={#BRANDING_DIR}\..\..\win-linux\res\icons\desktopeditors-eo.ico
 WizardStyle=classic dynamic
 WizardSizePercent=100
 WizardImageFile={#BRANDING_DIR}\res\WizImage-Light-*.png

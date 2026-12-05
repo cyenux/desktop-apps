@@ -1,5 +1,6 @@
 ; SPDX-FileCopyrightText: Euro-Office contributors
-; Modified by Euro-Office contributors, see MODIFICATIONS.txt
+; SPDX-FileCopyrightText: Halo Business
+; Modified by Halo Business, see MODIFICATIONS.txt
 
 #if 0
 [CustomMessages]
@@ -1325,7 +1326,7 @@ sq.extDOCX =Dokument Office Open XML
 ur.extDOCX =آفس اوپن XML دستاویز
 #endif
 
-en.extDOCXF =Euro-Office Form Template
+en.extDOCXF =Halo Office Form Template
 en_GB.extDOCXF =Euro-Office Form Template
 ar_SA.extDOCXF =قالب استبيان Euro-Office
 bg.extDOCXF =Euro-Office Шаблон на формуляр
@@ -1341,7 +1342,7 @@ ru.extDOCXF =Шаблон формы Euro-Office
 de.extDOCXF =Euro-Office-Formularvorlage
 fr.extDOCXF =Modèle de formulaire Euro-Office
 es.extDOCXF =Plantilla de formulario Euro-Office
-id.extDOCXF =Templat Euro-Office Form
+id.extDOCXF =Templat Formulir Halo Office
 it_IT.extDOCXF =Modello di modulo Euro-Office
 pt_BR.extDOCXF =Modelo de formulário do Euro-Office
 pt_PT.extDOCXF =Modelo de formulário Euro-Office

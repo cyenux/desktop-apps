@@ -1,5 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -76,7 +78,7 @@ TEST(AssocArgs, EntriesWithoutColonAreSkipped)
 // URL schemes are associated the same way; only the first ':' separates
 TEST(AssocArgs, ProgIdKeepsFurtherColons)
 {
-    const AssocArgs args = ParseAssocArgs({"--assoc", "oo-office:App.Url:Handler"});
+    const AssocArgs args = ParseAssocArgs({"--assoc", "halo-office:App.Url:Handler"});
     ASSERT_EQ(args.pairs.size(), 1);
-    EXPECT_EQ(args.pairs[0], Pair("oo-office", "App.Url:Handler"));
+    EXPECT_EQ(args.pairs[0], Pair("halo-office", "App.Url:Handler"));
 }

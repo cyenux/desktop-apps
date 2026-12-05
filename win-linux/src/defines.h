@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 #ifndef DEFINES_H
@@ -47,36 +48,36 @@
 #define reCmdLang           "--(keep)?lang[:|=](\\w{2,5})"
 
 #define APP_NAME "DesktopEditors"
-#define APP_TITLE "Euro-Office"
+#define APP_TITLE "Halo Office"
 #ifdef __linux
-# define APP_DATA_PATH "/euro-office/desktopeditors"
-# define REG_GROUP_KEY "euro-office"
+# define APP_DATA_PATH "/halo-business/halo-office"
+# define REG_GROUP_KEY "halo-business"
 # define APP_MUTEX_NAME "asc:editors"
 # ifndef DESKTOP_FILE_NAME
-#  define DESKTOP_FILE_NAME "euro-office-desktopeditors"
+#  define DESKTOP_FILE_NAME "halo-office"
 # endif
 #else
-# define APP_DATA_PATH "/Euro-Office/DesktopEditors"
-# define APP_REG_NAME  "Euro-Office"
-# define REG_GROUP_KEY "Euro-Office"
-# define REG_UNINST_KEY "Euro-Office Desktop Editors"
-# define APP_MUTEX_NAME "EuroOffice-DesktopEditors"
+# define APP_DATA_PATH "/Halo Business/Halo Office"
+# define APP_REG_NAME  "Halo Office"
+# define REG_GROUP_KEY "Halo Business"
+# define REG_UNINST_KEY "Halo Business Halo Office"
+# define APP_MUTEX_NAME "HaloBusiness-HaloOffice"
 #endif
 
-#define WINDOW_NAME "Euro-Office"
+#define WINDOW_NAME "Halo Office"
 #define WINDOW_TITLE WINDOW_NAME
-#define WINDOW_CLASS_NAME L"EuroOfficeEditorsWindowClass"
+#define WINDOW_CLASS_NAME L"HaloOfficeWindowClass"
 #define WINDOW_EDITOR_CLASS_NAME L"SingleWindowClass"
-#define REG_APP_NAME "DesktopEditors"
+#define REG_APP_NAME "Halo Office"
 #define APP_DEFAULT_LOCALE "en-US"
 #define APP_DEFAULT_SYSTEM_LOCALE 1
-#define APP_USER_MODEL_ID "EuroOffice.Documents.5"
-#define APP_SIMPLE_WINDOW_TITLE "Euro-Office Editor"
-#define APP_PROTOCOL "oo-office"
-#define FILE_PREFIX "eurooffice_"
+#define APP_USER_MODEL_ID "HaloBusiness.HaloOffice.1"
+#define APP_SIMPLE_WINDOW_TITLE "Halo Office Editor"
+#define APP_PROTOCOL "halo-office"
+#define FILE_PREFIX "halooffice_"
 
-#define URL_SITE                "https://github.com/Euro-Office"
-#define URL_SIGNUP              "https://onlyoffice.com/registration.aspx?desktop=true"
+#define URL_SITE                ""
+#define URL_SIGNUP              ""
 
 #define GET_REGISTRY_USER(variable) \
     QSettings variable(QSettings::NativeFormat, QSettings::UserScope, REG_GROUP_KEY, REG_APP_NAME);
@@ -90,8 +91,8 @@
 #define ACTIONPANEL_ACTIVATE    ACTIONPANEL_CONNECT + 1
 
 #define URL_AGPL "https://www.gnu.org/licenses/agpl-3.0.en.html"
-#define DOWNLOAD_PAGE "https://www.onlyoffice.com/en/download-desktop.aspx"
-#define RELEASE_NOTES "https://github.com/ONLYOFFICE/DesktopEditors/blob/master/CHANGELOG.md"
+#define DOWNLOAD_PAGE ""
+#define RELEASE_NOTES ""
 
 #ifdef __linux
 typedef unsigned char BYTE;
@@ -113,8 +114,8 @@ typedef unsigned char BYTE;
 #define APP_PORT   12010
 #define SVC_PORT   12011
 #define INSTANCE_SVC_PORT 12012
-// ONLYOFFICE uses 13012, so a different port lets both run side by side on Linux
-#define INSTANCE_APP_PORT 13013
+// ONLYOFFICE uses 13012 and Euro-Office uses 13013, so a different port lets Halo Office run side by side on Linux
+#define INSTANCE_APP_PORT 13014
 
 #define WARNING_LAUNCH_WITH_ADMIN_RIGHTS "App can't working correctly under admin rights."
 

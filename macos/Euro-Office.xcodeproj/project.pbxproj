@@ -1675,7 +1675,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "NODE=$(command -v node || ls /opt/homebrew/bin/node /usr/local/bin/node 2>/dev/null | head -n 1)\nSCRIPT=\"${ABOUT_HTML_SCRIPT:-$SRCROOT/../../web-apps/build/about-html.mjs}\"\n[ -x \"$NODE\" ] || { echo \"error: node not found, it is needed to render the About text\"; exit 1; }\n[ -f \"$SCRIPT\" ] || { echo \"error: $SCRIPT not found, set ABOUT_HTML_SCRIPT\"; exit 1; }\n\"$NODE\" \"$SCRIPT\" > \"$SCRIPT_OUTPUT_FILE_0\"\n";
+			shellScript = "NODE=$(command -v node || ls /opt/homebrew/bin/node /usr/local/bin/node 2>/dev/null | head -n 1)\nSCRIPT=\"${ABOUT_HTML_SCRIPT:-$SRCROOT/../../web-apps/build/about-html.mjs}\"\n[ -x \"$NODE\" ] || { echo \"error: node not found, it is needed to render the About text\"; exit 1; }\n[ -f \"$SCRIPT\" ] || { echo \"error: $SCRIPT not found, set ABOUT_HTML_SCRIPT\"; exit 1; }\nTHEME=\"${THEME:-halo-office}\" \"$NODE\" \"$SCRIPT\" > \"$SCRIPT_OUTPUT_FILE_0\"\n";
 		};
 		FCB4C6BB26DD018B0012C20D /* Copy Library */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -1727,7 +1727,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ $CONFIGURATION == Release ]; then\n\nbuildNumber=$(/usr/libexec/PlistBuddy -c \"Print CFBundleVersion\" \"$INFOPLIST_FILE\")\n# Set by apply-branding.sh --bundle-version for the updater\ncase \"$buildNumber\" in *[!0-9]*) exit 0 ;; esac\nbuildNumber=$(($buildNumber + 1))\n/usr/libexec/PlistBuddy -c \"Set :CFBundleVersion $buildNumber\" \"$INFOPLIST_FILE\"\n\nfi\n";
+			shellScript = "# Build number is managed explicitly; do not mutate tracked Info.plist during builds.\nexit 0\n";
 		};
 		FCD2B9151BC64D6D00F54560 /* Generate Localizable.strings */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -2244,10 +2244,10 @@
 				CODE_SIGN_STYLE = Manual;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "eu.euro-office.desktop.tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.halobusiness.halo-office.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Euro-Office.app/Contents/MacOS/Euro-Office";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Halo Office.app/Contents/MacOS/Halo Office";
 			};
 			name = Debug;
 		};
@@ -2260,10 +2260,10 @@
 				CODE_SIGN_STYLE = Manual;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "eu.euro-office.desktop.tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.halobusiness.halo-office.tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Euro-Office.app/Contents/MacOS/Euro-Office";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Halo Office.app/Contents/MacOS/Halo Office";
 			};
 			name = Release;
 		};
@@ -2309,8 +2309,8 @@
 					"$(inherited)",
 					"-headerpad_max_install_names",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "asc.euro-office.Euro-Office";
-				PRODUCT_NAME = "Euro-Office";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.halobusiness.halo-office";
+				PRODUCT_NAME = "Halo Office";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 			};
@@ -2358,8 +2358,8 @@
 					"$(inherited)",
 					"-headerpad_max_install_names",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "asc.euro-office.Euro-Office";
-				PRODUCT_NAME = "Euro-Office";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.halobusiness.halo-office";
+				PRODUCT_NAME = "Halo Office";
 				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 			};

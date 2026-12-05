@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: Euro-Office contributors
+# SPDX-FileCopyrightText: Halo Business
+# Modified by Halo Business, see MODIFICATIONS.txt
 
 # Patches the macOS app's copyright/bundle-name text for the brand being
 # built, driven by the same COMPANY_NAME/PRODUCT_NAME values Windows/Linux's
@@ -89,23 +91,38 @@ echo "==> Applying branding: company=\"${COMPANY_NAME}\" product=\"${PRODUCT_NAM
 INFO_PLIST="${RESOURCES_DIR}/Info.plist"
 if [ -f "${INFO_PLIST}" ]; then
     current="$(/usr/libexec/PlistBuddy -c "Print :NSHumanReadableCopyright" "${INFO_PLIST}")"
-    replaced="${current//Euro-Office/${COMPANY_NAME}}"
-    /usr/libexec/PlistBuddy -c "Set :NSHumanReadableCopyright ${replaced}" "${INFO_PLIST}"
+    case "${current}" in
+        *"${COMPANY_NAME}"*) ;;
+        *)
+            replaced="${current//Euro-Office/${COMPANY_NAME}}"
+            if [ "${replaced}" != "${current}" ]; then
+                /usr/libexec/PlistBuddy -c "Set :NSHumanReadableCopyright ${replaced}" "${INFO_PLIST}"
+            fi
+            ;;
+    esac
 
-    # Permission-prompt text names the app; committed default says "Euro-Office".
+    # Permission-prompt text names the app; replace legacy brand if still present.
     for key in NSBluetoothAlwaysUsageDescription NSBluetoothPeripheralUsageDescription \
                NSCameraUsageDescription NSMicrophoneUsageDescription; do
         current="$(/usr/libexec/PlistBuddy -c "Print :${key}" "${INFO_PLIST}" 2>/dev/null)" || continue
         replaced="${current//Euro-Office/${PRODUCT_NAME}}"
-        /usr/libexec/PlistBuddy -c "Set :${key} ${replaced}" "${INFO_PLIST}"
+        if [ "${replaced}" != "${current}" ]; then
+            /usr/libexec/PlistBuddy -c "Set :${key} ${replaced}" "${INFO_PLIST}"
+        fi
     done
 
     if [ -n "${VERSION}" ]; then
-        /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION}" "${INFO_PLIST}"
+        current_ver="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${INFO_PLIST}" 2>/dev/null || true)"
+        if [ "${current_ver}" != "${VERSION}" ]; then
+            /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION}" "${INFO_PLIST}"
+        fi
     fi
 
     if [ -n "${BUNDLE_VERSION}" ]; then
-        /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${BUNDLE_VERSION}" "${INFO_PLIST}"
+        current_bver="$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "${INFO_PLIST}" 2>/dev/null || true)"
+        if [ "${current_bver}" != "${BUNDLE_VERSION}" ]; then
+            /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${BUNDLE_VERSION}" "${INFO_PLIST}"
+        fi
     fi
 
     if [ -n "${UPDATE_FEED_URL}" ]; then
@@ -128,19 +145,25 @@ path, company_name, product_name = sys.argv[1], sys.argv[2], sys.argv[3]
 with open(path, "r", encoding="utf-8") as f:
     text = f.read()
 
-def sub_value(text, key, old, new):
+orig = text
+
+def sub_value(text, key, old, new, skip_if_present=False):
     pattern = re.compile(
         r'("' + re.escape(key) + r'"\s*=\s*")([^"]*)(";)'
     )
     def repl(m):
-        return m.group(1) + m.group(2).replace(old, new) + m.group(3)
+        val = m.group(2)
+        if skip_if_present and new in val:
+            return m.group(0)
+        return m.group(1) + val.replace(old, new) + m.group(3)
     return pattern.sub(repl, text)
 
-text = sub_value(text, "NSHumanReadableCopyright", "Euro-Office", company_name)
+text = sub_value(text, "NSHumanReadableCopyright", "Euro-Office", company_name, skip_if_present=True)
 text = sub_value(text, "CFBundleName", "ONLYOFFICE", product_name)
 
-with open(path, "w", encoding="utf-8") as f:
-    f.write(text)
+if text != orig:
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
 PYEOF
 
     count=$((count + 1))

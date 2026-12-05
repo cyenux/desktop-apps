@@ -1,5 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -65,7 +67,7 @@ TEST(UtilsGetPortalName, ReturnsNonHttpInputUnchanged)
 
 TEST(UtilsNormalizeAppProtocolUrl, AppProtocolBecomesHttpsWithDesktopPlacement)
 {
-    EXPECT_EQ(Utils::normalizeAppProtocolUrl(L"oo-office:https://cloud.example.com/doc?id=1"),
+    EXPECT_EQ(Utils::normalizeAppProtocolUrl(L"halo-office:https://cloud.example.com/doc?id=1"),
               L"https://cloud.example.com/doc?id=1&placement=desktop");
 }
 

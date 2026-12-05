@@ -1,5 +1,6 @@
 dnl SPDX-FileCopyrightText: Euro-Office contributors
-dnl Modified by Euro-Office contributors, see MODIFICATIONS.txt
+dnl SPDX-FileCopyrightText: Halo Business
+dnl Modified by Halo Business, see MODIFICATIONS.txt
 Source: M4_PACKAGE_NAME
 Section: editors
 Priority: optional
@@ -47,7 +48,7 @@ Recommends: ttf-mscorefonts-installer, fonts-takao-gothic
 ifelse(M4_WITH_HELP, 1,Suggests: M4_PACKAGE_NAME-help
 ,)dnl
 Conflicts: ifelse(M4_PACKAGE_EDITION, commercial, M4_PACKAGE_OPENSOURCE, M4_PACKAGE_COMMERCIAL)
-Description: Desktop editors for text docs, spreadsheets, presentations, PDFs, and PDF forms.
+Description: Halo Office Desktop Editors — an open-source office suite tailored for Indonesia.
  Open-source office suite pack that comprises all the tools you need to
  work offline with documents, spreadsheets, presentations, PDFs, and PDF forms.
 

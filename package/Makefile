@@ -1,20 +1,21 @@
 # SPDX-FileCopyrightText: Euro-Office contributors
-# Modified by Euro-Office contributors, see MODIFICATIONS.txt
+# SPDX-FileCopyrightText: Halo Business
+# Modified by Halo Business, see MODIFICATIONS.txt
 
 PWD := $(shell pwd)
 
-COMPANY_NAME ?= Euro-Office
-PRODUCT_NAME ?= Desktop Editors
+COMPANY_NAME ?= Halo Business
+PRODUCT_NAME ?= Halo Office
 PRODUCT_NAME_SHORT ?= $(subst $(empty) $(empty),,$(PRODUCT_NAME))
 
 COMPANY_NAME_LOW = $(shell echo $(COMPANY_NAME) | tr A-Z a-z | tr -s ' ' '-')
-PRODUCT_NAME_LOW = $(shell echo $(PRODUCT_NAME_SHORT) | tr A-Z a-z)
+PRODUCT_NAME_LOW = $(shell echo $(PRODUCT_NAME) | tr A-Z a-z | tr -s ' ' '-')
 
-PUBLISHER_NAME ?= Euro-Office
-PUBLISHER_URL ?= https://github.com/Euro-Office/DesktopEditors
-SUPPORT_URL ?= https://github.com/Euro-Office/DesktopEditors/issues
+PUBLISHER_NAME ?= Halo Business
+PUBLISHER_URL ?=
+SUPPORT_URL ?=
 SUPPORT_MAIL ?=
-SCHEME_HANDLER ?= oo-office
+SCHEME_HANDLER ?= halo-office
 
 PRODUCT_VERSION ?= 0.0.0
 BUILD_NUMBER ?= 0
@@ -25,7 +26,7 @@ BRANDING_DIR ?= .
 # is not packaged by default. WITH_HELP=1 builds the -help packages again.
 WITH_HELP ?= 0
 
-PACKAGE_NAME := $(COMPANY_NAME_LOW)-$(PRODUCT_NAME_LOW)
+PACKAGE_NAME ?= $(PRODUCT_NAME_LOW)
 PACKAGE_OPENSOURCE := $(PACKAGE_NAME)
 PACKAGE_COMMERCIAL := $(PACKAGE_NAME)-enterprise
 PACKAGE_EDITION ?= opensource
@@ -127,7 +128,9 @@ RPMBUILD_BINARY_PAYLOAD ?= w9T$(shell nproc).xzdio
 RPM_PARAMS += --define '_company_name $(COMPANY_NAME)'
 RPM_PARAMS += --define '_product_name $(PRODUCT_NAME)'
 RPM_PARAMS += --define '_publisher_name $(PUBLISHER_NAME)'
+ifneq ($(PUBLISHER_URL),)
 RPM_PARAMS += --define '_publisher_url $(PUBLISHER_URL)'
+endif
 ifneq ($(SUPPORT_MAIL),)
 RPM_PARAMS += --define '_support_mail $(SUPPORT_MAIL)'
 endif

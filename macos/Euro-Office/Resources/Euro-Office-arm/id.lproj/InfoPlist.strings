@@ -1,6 +1,6 @@
 /* Bundle name */
-"CFBundleName" = "ONLYOFFICE";
+"CFBundleName" = "Halo Office";
 
 /* Copyright (human-readable) */
-"NSHumanReadableCopyright" = "Copyright © Ascensio System SIA, Euro-Office contributors. Based on the original ONLYOFFICE software developed by Ascensio System SIA.";
+"NSHumanReadableCopyright" = "Copyright © Ascensio System SIA, Euro-Office contributors, Halo Business. Based on the original ONLYOFFICE software developed by Ascensio System SIA.";
 

@@ -644,7 +644,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>9.3.1</string>
+	<string>9.3.9</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleURLTypes</key>
@@ -654,7 +654,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>oo-office</string>
+				<string>halo-office</string>
 			</array>
 		</dict>
 	</array>
@@ -670,21 +670,19 @@
 		<true/>
 	</dict>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>Once Euro-Office has permission, document tabs will be able to ask you for access.</string>
+	<string>Once Halo Office has permission, document tabs will be able to ask you for access.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>Once Euro-Office has permission, document tabs will be able to ask you for access.</string>
+	<string>Once Halo Office has permission, document tabs will be able to ask you for access.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Once Euro-Office has permission, document tabs will be able to ask you for access.</string>
+	<string>Once Halo Office has permission, document tabs will be able to ask you for access.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © Ascensio System SIA, Euro-Office contributors. Based on the original ONLYOFFICE software developed by Ascensio System SIA.</string>
+	<string>Copyright © Ascensio System SIA, Euro-Office contributors, Halo Business. Based on the original ONLYOFFICE software developed by Ascensio System SIA.</string>
 	<key>NSMainStoryboardFile</key>
 	<string>Main</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Once Euro-Office has permission, document tabs will be able to ask you for access.</string>
+	<string>Once Halo Office has permission, document tabs will be able to ask you for access.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
-	<key>SUScheduledCheckInterval</key>
-	<integer>86400</integer>
 	<key>UIDesignRequiresCompatibility</key>
 	<true/>
 </dict>

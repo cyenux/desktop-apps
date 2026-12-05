@@ -1,5 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -145,14 +147,14 @@ bool FakeSecretService::busAvailable()
 
 QByteArray FakeSecretService::secretFor(const QString& key) const
 {
-    const QList<QString> found = search({{"application", "eurooffice-desktopeditors"}, {"key", key}});
+    const QList<QString> found = search({{"application", "halo-office"}, {"key", key}});
     return found.isEmpty() ? QByteArray() : items[found.first()].secret;
 }
 
 void FakeSecretService::addItem(const QString& key, const QByteArray& secret, bool locked)
 {
     Item item;
-    item.attributes = {{"application", "eurooffice-desktopeditors"}, {"key", key}};
+    item.attributes = {{"application", "halo-office"}, {"key", key}};
     item.secret = secret;
     item.locked = locked;
     items[COLLECTION + "/" + QString::number(m_nextId++)] = item;

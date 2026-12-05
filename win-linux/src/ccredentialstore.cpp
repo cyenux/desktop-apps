@@ -1,5 +1,7 @@
 /*
  * SPDX-FileCopyrightText: 2026 Euro-Office contributors
+ * SPDX-FileCopyrightText: 2026 Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
@@ -26,7 +28,7 @@
 namespace {
     std::wstring targetName(const QString& key)
     {
-        return (QStringLiteral("Euro-Office/") + key).toStdWString();
+        return (QStringLiteral("Halo Business/Halo Office/") + key).toStdWString();
     }
 }
 
@@ -128,7 +130,7 @@ namespace {
 
     CStringMap attributes(const QString& key)
     {
-        return CStringMap{{"application", "eurooffice-desktopeditors"}, {"key", key}};
+        return CStringMap{{"application", "halo-office"}, {"key", key}};
     }
 
     // Runs a prompt (e.g. "unlock keyring") and waits until the user answers it.
@@ -205,7 +207,7 @@ bool CCredentialStore::save(const QString& key, const QString& login, const QStr
         return false;
 
     QVariantMap props;
-    props["org.freedesktop.Secret.Item.Label"] = QStringLiteral("Euro-Office: %1 (%2)").arg(key, login);
+    props["org.freedesktop.Secret.Item.Label"] = QStringLiteral("Halo Office: %1 (%2)").arg(key, login);
     props["org.freedesktop.Secret.Item.Attributes"] = QVariant::fromValue(attributes(key));
 
     QDBusInterface coll(SS_SERVICE, collection.path(), SS_IFACE_COLLECTION, QDBusConnection::sessionBus());

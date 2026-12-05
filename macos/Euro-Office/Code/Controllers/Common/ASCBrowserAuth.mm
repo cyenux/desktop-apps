@@ -1,4 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Euro-Office contributors
+// SPDX-FileCopyrightText: 2026 Halo Business
+// Modified by Halo Business, see MODIFICATIONS.txt
 // SPDX-License-Identifier: AGPL-3.0-only
 
 #import "ASCBrowserAuth.h"
@@ -35,7 +37,7 @@ static NSString * stringValue(NSDictionary * json, NSString * key) {
 #pragma mark - Keychain
 
 static NSString * keychainService() {
-    return [NSString stringWithFormat:@"%@.cloud", [[NSBundle mainBundle] bundleIdentifier] ?: @"Euro-Office"];
+    return [NSString stringWithFormat:@"%@.cloud", [[NSBundle mainBundle] bundleIdentifier] ?: @"com.halobusiness.halo-office"];
 }
 
 static NSMutableDictionary * keychainQuery(NSString * portal) {
