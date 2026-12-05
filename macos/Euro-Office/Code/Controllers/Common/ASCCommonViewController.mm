@@ -276,7 +276,7 @@
                             if (NSCefView * cefView = [self cefViewWithTab:tab]) {
                                 id <ASCExternalDelegate> externalDelegate = [[ASCExternalController shared] delegate];
                                 NSURLComponents *urlPage      = [NSURLComponents componentsWithString:path];
-                                NSURLQueryItem *countryCode   = [NSURLQueryItem queryItemWithName:@"lang" value:[[[NSLocale currentLocale] objectForKey:NSLocaleLanguageCode] lowercaseString]];
+                                NSURLQueryItem *countryCode   = [NSURLQueryItem queryItemWithName:@"lang" value:[ASCLinguist appLanguageCode]];
                                 NSURLQueryItem *portalAddress = [NSURLQueryItem queryItemWithName:@"desktop" value:@"true"];
                                 
                                 if (externalDelegate && [externalDelegate respondsToSelector:@selector(onAppPreferredLanguage)]) {
@@ -302,7 +302,7 @@
         if (!isFoundPortal) {
             id <ASCExternalDelegate> externalDelegate = [[ASCExternalController shared] delegate];
             NSURLComponents *urlPage      = [NSURLComponents componentsWithString:path];
-            NSURLQueryItem *countryCode   = [NSURLQueryItem queryItemWithName:@"lang" value:[[[NSLocale currentLocale] objectForKey:NSLocaleLanguageCode] lowercaseString]];
+            NSURLQueryItem *countryCode   = [NSURLQueryItem queryItemWithName:@"lang" value:[ASCLinguist appLanguageCode]];
             NSURLQueryItem *portalAddress = [NSURLQueryItem queryItemWithName:@"desktop" value:@"true"];
             
             if (externalDelegate && [externalDelegate respondsToSelector:@selector(onAppPreferredLanguage)]) {

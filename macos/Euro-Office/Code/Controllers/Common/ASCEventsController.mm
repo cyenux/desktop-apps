@@ -92,7 +92,7 @@ static void openPortal(NSDictionary * json) {
             }
         }
 
-        NSURLQueryItem *countryCode = [NSURLQueryItem queryItemWithName:@"lang" value:[[[NSLocale currentLocale] objectForKey:NSLocaleLanguageCode] lowercaseString]];
+        NSURLQueryItem *countryCode = [NSURLQueryItem queryItemWithName:@"lang" value:[ASCLinguist appLanguageCode]];
 
         if (externalDelegate && [externalDelegate respondsToSelector:@selector(onAppPreferredLanguage)]) {
             countryCode = [NSURLQueryItem queryItemWithName:@"lang" value:[externalDelegate onAppPreferredLanguage]];
@@ -693,11 +693,11 @@ public:
                                 if (externalDelegate && [externalDelegate respondsToSelector:@selector(onAppPreferredLanguage)]) {
                                     [[ASCEditorJSVariables instance] setParameter:@"lang" withString:[externalDelegate onAppPreferredLanguage]];
                                 } else {
-                                    [[ASCEditorJSVariables instance] setParameter:@"lang" withString:[[[NSLocale currentLocale] objectForKey:NSLocaleLanguageCode] lowercaseString]];
+                                    [[ASCEditorJSVariables instance] setParameter:@"lang" withString:[ASCLinguist appLanguageCode]];
                                 }
                                 
                                 if (NSString * langId = json[@"langid"]) {
-                                    if ( [ASCLinguist appLanguageCode] != langId ) {
+                                    if ( ![[ASCLinguist appLanguageCode] isEqualToString:langId] ) {
                                         [ASCLinguist setAppLanguageCode:langId];
 
                                         NSMutableDictionary * json = [[NSMutableDictionary alloc] initWithDictionary: @{@"lang": langId}];

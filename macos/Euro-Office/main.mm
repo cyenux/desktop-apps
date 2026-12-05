@@ -104,6 +104,10 @@ int main(int argc, const char * argv[]) {
     if( [[NSFileManager defaultManager] fileExistsAtPath:error_page] ) {
         appManager->m_oSettings.connection_error_path = [error_page stdwstring];
     }
+
+    if (NSString * country = [[NSLocale currentLocale] objectForKey:NSLocaleCountryCode]) {
+        appManager->m_oSettings.country = [country stdstring];
+    }
     
     // setup username
     NSString * fullName = [[NSUserDefaults standardUserDefaults] valueForKey:ASCUserNameApp];
