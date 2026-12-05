@@ -1,17 +1,13 @@
 {
-    "provider": "nextcloud",
-    "name": "Nextcloud",
+    "provider": "halo-business",
+    "name": "Halo Business",
     "check": {
-        "url": "status.php"
+        "url": ""
     },
-    "editorPage" : "/apps/eurooffice/",
-    "auth": {
-        "type": "loginflow2"
-    },
-    "cryptoSupport" : "true",
-    "order": 2,
+    "startPage": "/",
+    "order": 1,
     "icons": {
-        "themeLight":{
+        "themeLight": {
             "connectionsList": "./assets/listicon.svg",
             "buttonLogo": "./assets/buttonlogo.svg"
         },

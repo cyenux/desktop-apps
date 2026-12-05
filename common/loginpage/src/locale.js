@@ -35,25 +35,28 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 var l10n = l10n || {};
 l10n.en = {
-    welWelcome: 'Welcome to __COMPANY_NAME__ Desktop Editors!',
-    welDescr: 'Work on documents offline or connect the suite to your cloud: ownCloud, Nextcloud and more.',
+    welWelcome: 'Welcome to Halo Office!',
+    welDescr: 'Work on documents offline or connect to Halo Business cloud when available.',
     welNeedHelp: 'Need help? Visit our $1.',
     textHelpCenter: 'Help Center',
     btnConnect: 'Connect now',
     textHavePortal: 'Already use a cloud?',
-    btnCreatePortal: 'Create an __COMPANY_NAME__ cloud',
+    btnCreatePortal: 'Connect to Halo Business',
     btnAddPortal: 'Add сloud',
     btnLogin: 'Login',
     btnBrowse: 'Browse',
     btnNext: 'Next',
-    portalEmptyTitle: 'Connect to your cloud',
-    portalEmptyDescr: 'Store your documents in the cloud and access them any time, from anywhere. Share and collaborate on them. Chat in your doc, add comments or share it for review.',
-    portalEmptyAdv1: 'Don\'t have a cloud account yet? Go online with __COMPANY_NAME__ Cloud Service and <br />try collaborative capabilities for free.',
+    btnOk: 'OK',
+    portalEmptyTitle: 'Connect to Halo Business',
+    portalEmptyDescr: 'Halo Business cloud integration is coming soon. Store, share, and collaborate on your documents in Halo Business.',
+    portalEmptyAdv1: 'Halo Business cloud integration is coming soon.',
     portalListTitle: 'Connected clouds',
     textNoFiles: 'There are no files',
     listRecoveryTitle:'Recover files',
@@ -72,7 +75,10 @@ l10n.en = {
     linkCreatePortal: 'Create an __COMPANY_NAME__ cloud',
     linkResend: 'Send the code again',
     linkChangePhone: 'Change phone number',
-    loginTitleStart: 'Connect to cloud office',
+    loginTitleStart: 'Connect to Halo Business',
+    comingSoonTitle: 'Halo Business',
+    comingSoonText: 'Coming soon',
+    comingSoonDescr: 'Halo Business cloud integration is coming soon.',
     loginTitleConnectTo: 'Login to $1',
     loginTitleAssignPhone: 'Enter mobile phone number',
     loginTitleApplyCode: 'Confirm phone number',
@@ -102,7 +108,7 @@ l10n.en = {
     actCreateNew: 'Create new',
     actRecentFiles: 'Recent files',
     actOpenLocal: 'Open local file',
-    actConnectTo: 'Connect to cloud',
+    actConnectTo: 'Connect to Halo Business',
     actActivate: 'Activate',
     actAbout: 'About',
     actSettings: 'Settings',

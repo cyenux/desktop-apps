@@ -1,23 +1,26 @@
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 l10n.id = {
-    welWelcome: 'Selamat Datang di __COMPANY_NAME__ Desktop Editors!',
-    welDescr: 'Mengerjakan dokumen secara luring atau menghubungkannya ke cloud Anda: ownCloud, Nextcloud and more.',
+    welWelcome: 'Selamat Datang di Halo Office!',
+    welDescr: 'Kerjakan dokumen secara luring atau hubungkan ke cloud Halo Business saat tersedia.',
     welNeedHelp: 'Butuh bantuan? Kunjungi $1 kami.',
     textHelpCenter: 'Pusat Bantuan',
     btnConnect: 'Hubungkan sekarang',
     textHavePortal: 'Sudah menggunakan cloud?',
-    btnCreatePortal: 'Buat cloud __COMPANY_NAME__',
+    btnCreatePortal: 'Hubungkan ke Halo Business',
     btnAddPortal: 'Tambah сloud',
     btnLogin: 'Masuk',
     btnBrowse: 'Telusuri',
     btnNext: 'Selanjutnya',
-    portalEmptyTitle: 'Menghubungkan ke cloud Anda',
-    portalEmptyDescr: 'Simpan dokumen Anda di cloud dan mengaksesnya kapan saja, dari mana saja. Membagikan dan mengkolaborasikannya. Mengobrolkan dokumen Anda, menambahkan komentar atau membagikannya untuk ditinjau.',
-    portalEmptyAdv1: 'Tidak punya akun cloud? Kesempatan terhubung bersama Layanan Cloud __COMPANY_NAME__ dan <br /> mencoba kemampuan kolaboratif secara gratis.',
+    btnOk: 'OK',
+    portalEmptyTitle: 'Hubungkan ke Halo Business',
+    portalEmptyDescr: 'Integrasi cloud Halo Business segera hadir. Simpan, bagikan, dan kolaborasikan dokumen Anda di Halo Business.',
+    portalEmptyAdv1: 'Integrasi cloud Halo Business segera hadir.',
     portalListTitle: 'Cloud terhubung',
     textNoFiles: 'Tidak ada file',
     listRecoveryTitle:'Pulihkan file',
@@ -34,7 +37,10 @@ l10n.id = {
     linkCreatePortal: 'Buat cloud __COMPANY_NAME__',
     linkResend: 'Kirim kode lagi',
     linkChangePhone: 'Ubah nomor telepon',
-    loginTitleStart: 'Menghubungkan ke cloud office',
+    loginTitleStart: 'Hubungkan ke Halo Business',
+    comingSoonTitle: 'Halo Business',
+    comingSoonText: 'Segera hadir',
+    comingSoonDescr: 'Integrasi cloud Halo Business segera hadir.',
     loginTitleConnectTo: 'Masuk ke $1',
     loginTitleAssignPhone: 'Masukkan nomor ponsel',
     loginTitleApplyCode: 'Konfirmasi nomor telepon',
@@ -59,7 +65,7 @@ l10n.id = {
     actCreateNew: 'Buat baru',
     actRecentFiles: 'File terbaru',
     actOpenLocal: 'Buka file lokal',
-    actConnectTo: 'Hubungkan ke cloud',
+    actConnectTo: 'Hubungkan ke Halo Business',
     actActivate: 'Aktivasi',
     actAbout: 'Tentang',
     actSettings: 'Pengaturan',

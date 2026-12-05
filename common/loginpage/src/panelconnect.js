@@ -35,7 +35,9 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 /*
@@ -182,9 +184,7 @@
             config.portals.checklist.forEach(item => {
                 if ( !!item.icons && !!item.icons.themeLight ) {
                     const btn = provider_button_template(item.provider, item.name, item.icons);
-
-                    item.provider != 'onlyoffice' ? $box.append(btn) :
-                            html_empty_panel.find('#box-providers-premium-button').append(btn);
+                    $box.append(btn);
                 }
             });
 
@@ -235,30 +235,28 @@
         };
 
         var _do_connect = function(model) {
-            let _dialog = new DialogConnect({
-                portal: model.path,
-                provider: model.provider,
-                onclose: opts => {
-                    if ( opts && opts.login ) {
-                        // logged in with the system browser, the native side opens the portal
-                        _on_login_message.call(this, JSON.stringify({
-                            displayName: opts.login, email: '',
-                            domain: opts.portal, provider: opts.provider}));
-                    } else
-                    if ( opts ) {
-                        opts.type = 'outer';
-
-                        const _pm = config.portals.checklist.find(e => e.provider == opts.provider);
-                        opts.entrypage = !_pm ? '/' : _pm.startPage;
-
-                        sdk.execCommand("auth:outer", JSON.stringify(opts));
-                    }
-
+            const _lang = utils.Lang;
+            let _dialog = new Dialog({
+                dialogClass: 'dlg-coming-soon',
+                titleText: _lang.comingSoonTitle || 'Halo Business',
+                defaultWidth: 420,
+                bodyTemplate: `<div class="sl-panel" style="padding: 4px 0 0;">
+                                   <p style="margin: 0 0 12px; font-weight: 600;">${_lang.comingSoonText || 'Coming soon'}</p>
+                                   <p class="text-description" style="margin: 0 0 20px;">${_lang.comingSoonDescr || ''}</p>
+                                   <div class="lr-flex">
+                                       <span></span>
+                                       <button id="btn-coming-soon-ok" class="btn primary">${_lang.btnOk || 'OK'}</button>
+                                   </div>
+                               </div>`,
+                onclose: () => {
                     _dialog = undefined;
                 }
             });
 
             _dialog.show();
+            _dialog.$body.on('click', '#btn-coming-soon-ok', () => {
+                _dialog && _dialog.close();
+            });
         };
 
         function _do_logout(model) {
@@ -307,13 +305,7 @@
                 });
 
                 function _create_icon_id(provider) {
-                    switch ( provider ) {
-                    case 'onlyoffice':
-                    case 'asc': return 'icon__asc';
-                    case 'owncloud': return 'icon__ownc';
-                    case 'nextcloud': return 'icon__nextc';
-                    default: return 'icon__common';
-                    }
+                    return 'icon__common';
                 };
 
                 function _get_icon_scr(provider) {
@@ -469,7 +461,7 @@
                     if ( model.email == obj.email ) {
                         if ( !model.get('logged') ) {
                             model.set('logged', true);
-                            if (model.provider != 'onlyoffice')
+                            if (model.provider != 'halo-business')
                                 _write_portal_cookie(obj.domain);
 
                             if ( model.get('removed') ) {
@@ -499,7 +491,7 @@
                 }
 
 
-                !obj.provider && (obj.provider = 'onlyoffice');
+                !obj.provider && (obj.provider = 'halo-business');
                 if ( !config.portals.checklist.find(i => i.provider == obj.provider) ) {
                     let _p = config.portals.checklist.find(i => i.name.toLowerCase() == obj.provider.toLowerCase());
                     if ( _p )
@@ -521,7 +513,7 @@
                         (info.portal = info.portal.slice(0,-1));
 
                 PortalsStore.keep(info);
-                if ( obj.provider != 'onlyoffice' ) {
+                if ( obj.provider != 'halo-business' ) {
                     // sdk.setCookie(info.portal, utils.skipUrlProtocol(info.portal), "/", "asc_auth_key", utils.fn.uuid());
                     _write_portal_cookie(info.portal);
 

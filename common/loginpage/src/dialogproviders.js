@@ -33,6 +33,11 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
+/*
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
+ */
+
 +function() {
     function dialogProviders(params) {
         params = params || {};
@@ -54,6 +59,8 @@
         Dialog.prototype.show.call(this, width);
 
         this.$body.on('click', '.link-connect-now, .link, .btn.login', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
             this.close();
             this.connectHandler(e, $(e.currentTarget).data('cprov'));
         });
