@@ -54,40 +54,78 @@
 
 static BOOL uiLayoutDirectionRTL = NO;
 
++ (NSString *)appleLocaleForLanguageCode:(NSString *)langCode {
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSString *sysLocale = [defaults persistentDomainForName:NSGlobalDomain][@"AppleLocale"];
+    if ( !sysLocale || [sysLocale length] == 0 )
+        sysLocale = [defaults stringForKey:@"AppleLocale"];
+
+    NSString *lang = [[langCode componentsSeparatedByCharactersInSet:[NSCharacterSet characterSetWithCharactersInString:@"-_"]] firstObject];
+    if ( [lang length] > 0 && [sysLocale length] > 0 ) {
+        NSDictionary *parts = [NSLocale componentsFromLocaleIdentifier:sysLocale];
+        NSString *region = parts[NSLocaleCountryCode];
+        if ( [region length] > 0 )
+            return [NSString stringWithFormat:@"%@_%@", [lang lowercaseString], [region uppercaseString]];
+    }
+
+    return langCode;
+}
+
 + (void)init {
-    [[NSUserDefaults standardUserDefaults] setObject:[NSArray arrayWithObject:[ASCLinguist appLanguageCode]] forKey:@"AppleLanguages"];
-    [[NSUserDefaults standardUserDefaults] setObject:[ASCLinguist appLanguageCode] forKey:@"AppleLocale"];
-    [[NSUserDefaults standardUserDefaults] synchronize];
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    if ( ![defaults objectForKey:ASCUserUILanguage] ) {
+        // Clear any previously persisted app-domain overrides so [NSLocale preferredLanguages]
+        // reflects the current macOS system language preference on launch.
+        [defaults removeObjectForKey:@"AppleLanguages"];
+        [defaults removeObjectForKey:@"AppleLocale"];
+    }
 
-    uiLayoutDirectionRTL = [NSLocale characterDirectionForLanguage:[ASCLinguist appLanguageCode]] == NSLocaleLanguageDirectionRightToLeft;
+    NSString *langCode = [ASCLinguist appLanguageCode];
+    NSString *appleLocale = [ASCLinguist appleLocaleForLanguageCode:langCode];
+    [defaults setObject:[NSArray arrayWithObject:langCode] forKey:@"AppleLanguages"];
+    [defaults setObject:appleLocale forKey:@"AppleLocale"];
+    [defaults synchronize];
+
+    uiLayoutDirectionRTL = [NSLocale characterDirectionForLanguage:langCode] == NSLocaleLanguageDirectionRightToLeft;
     if ( uiLayoutDirectionRTL ) {
-        [[NSUserDefaults standardUserDefaults] setObject:@"YES" forKey:@"AppleTextDirection"];
-        [[NSUserDefaults standardUserDefaults] setObject:@"YES" forKey:@"NSForceRightToLeftWritingDirection"];
+        [defaults setObject:@"YES" forKey:@"AppleTextDirection"];
+        [defaults setObject:@"YES" forKey:@"NSForceRightToLeftWritingDirection"];
 
-        [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"NSForceLeftToRightWritingDirection"];
+        [defaults removeObjectForKey:@"NSForceLeftToRightWritingDirection"];
     } else {
-        [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"AppleTextDirection"];
-        [[NSUserDefaults standardUserDefaults] removeObjectForKey:@"NSForceRightToLeftWritingDirection"];
+        [defaults removeObjectForKey:@"AppleTextDirection"];
+        [defaults removeObjectForKey:@"NSForceRightToLeftWritingDirection"];
 
-        [[NSUserDefaults standardUserDefaults] setObject:@"YES" forKey:@"NSForceLeftToRightWritingDirection"];
+        [defaults setObject:@"YES" forKey:@"NSForceLeftToRightWritingDirection"];
     }
 }
 
 + (NSString *)appLanguageCode {
     NSString * uiLang = [[NSUserDefaults standardUserDefaults] objectForKey:ASCUserUILanguage];
-    if ( !uiLang )
-        uiLang = [[NSLocale currentLocale] objectForKey:NSLocaleLanguageCode];
+    if ( uiLang && [uiLang length] > 0 ) {
+        if ( [uiLang length] < 3 ) {
+            NSString * lower = [uiLang lowercaseString];
+            if ( [lower isEqualToString:@"id"] )
+                return @"id-ID";
+            if ( [lower isEqualToString:@"en"] )
+                return @"en-US";
+            return [NSString stringWithFormat:@"%@-%@", lower, [uiLang uppercaseString]];
+        }
+        return uiLang;
+    }
 
-    if ( [uiLang length] < 3 )
-        uiLang = [NSString stringWithFormat:@"%@-%@", [uiLang lowercaseString], [uiLang uppercaseString]];
+    NSString * topLang = [[[NSLocale preferredLanguages] firstObject] lowercaseString];
+    if ( [topLang isEqualToString:@"id"] || [topLang hasPrefix:@"id-"] || [topLang hasPrefix:@"id_"] )
+        return @"id-ID";
 
-    return uiLang;
+    return @"en-US";
 }
 
 + (void)setAppLanguageCode:(NSString *)langCode {
+    NSString *appleLocale = [ASCLinguist appleLocaleForLanguageCode:langCode];
     [[NSUserDefaults standardUserDefaults] setObject:langCode forKey:ASCUserUILanguage];
     [[NSUserDefaults standardUserDefaults] setObject:[NSArray arrayWithObject:langCode] forKey:@"AppleLanguages"];
-    [[NSUserDefaults standardUserDefaults] setObject:langCode forKey:@"AppleLocale"];
+    [[NSUserDefaults standardUserDefaults] setObject:appleLocale forKey:@"AppleLocale"];
 
     [[NSUserDefaults standardUserDefaults] synchronize];
 }
