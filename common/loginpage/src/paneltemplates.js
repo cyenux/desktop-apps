@@ -433,11 +433,18 @@
                 window.sdk.on('onaddtemplates', _on_add_local_templates.bind(this));
 
                 const _reload_templates = l => {
-                    let ls = [l];
-                    if (utils.Lang.id.length > 2) {
-                        ls.push(l[3] == '_' ? l.replaceAll('_', '-') : l.replaceAll('_', '-'), l.substring(0,2));
+                    let ls = [];
+                    if (l) {
+                        ls.push(l);
+                        if (l.length > 2) {
+                            ls.push(l.replaceAll('_', '-'), l.substring(0, 2));
+                        }
                     }
-                    ls.push("en-US","en_US","en");
+                    if ((l || '').substring(0, 2).toLowerCase() === 'en') {
+                        ls.push("id-ID", "id");
+                    }
+                    ls.push("en-US", "en_US", "en");
+                    ls = [...new Set(ls.filter(Boolean))];
                     window.sdk.LocalFileTemplates(ls);
                 };
 
