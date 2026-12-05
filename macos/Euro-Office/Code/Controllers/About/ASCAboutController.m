@@ -35,7 +35,9 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 //
@@ -231,8 +233,13 @@
 }
 
 - (IBAction)onLicenseButtonClick:(id)sender {
-    NSURL *licenseUrl = [NSURL URLWithString:@"https://github.com/Euro-Office/DesktopEditors/blob/main/LICENSE"];
-    [[NSWorkspace sharedWorkspace] openURL:licenseUrl];
+    NSString *licensePath = [[[NSBundle mainBundle] resourcePath] stringByAppendingPathComponent:@"LICENSE"];
+    if (licensePath && [[NSFileManager defaultManager] fileExistsAtPath:licensePath]) {
+        NSURL *licenseUrl = [NSURL fileURLWithPath:licensePath];
+        if (![[NSWorkspace sharedWorkspace] openURL:licenseUrl]) {
+            [[NSWorkspace sharedWorkspace] openFile:licensePath withApplication:@"TextEdit"];
+        }
+    }
 }
 
 @end

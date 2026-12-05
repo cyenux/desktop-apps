@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: Euro-Office contributors
+# SPDX-FileCopyrightText: Halo Business
 
 version = 1
 
@@ -72,7 +73,7 @@ path = [
     "package/rpm/common.spec",
     "package/rpm/requires.spec",
 ]
-SPDX-FileCopyrightText = ["Ascensio System SIA", "Euro-Office contributors"]
+SPDX-FileCopyrightText = ["Ascensio System SIA", "Euro-Office contributors", "Halo Business"]
 SPDX-License-Identifier = "AGPL-3.0-only"
 precedence = "aggregate"
 

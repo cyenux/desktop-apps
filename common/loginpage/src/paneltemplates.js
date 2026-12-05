@@ -35,7 +35,9 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 +function(){ 'use strict'
@@ -369,44 +371,9 @@
             $('#search-no-results', $panel).toggle(matchCount === 0);
         };
         
-        const _loadTemplates = function(nl, page_num = 0, fallBack = 0) {
-            if (isCloudTmplsLoading) return;
-
-            let locale = 'en';
-            if (nl) {
-                if (fallBack === 0) {
-                    locale = nl.replace('_', '-'); 
-                } else if (fallBack === 1) {
-                    locale = nl.replace('_', '-').split('-')[0]; 
-                }
-            }
-
-            page_num++;
-            isCloudTmplsLoading = true;
-
-            const _domain = localStorage.templatesdomain ? localStorage.templatesdomain : 'https://templates.eurooffice.example'; // https://oforms.teamlab.info
-            const _url = `${_domain}/dashboard/api/oforms?populate=*&locale=${locale}&pagination[page]=${page_num}`;
-            fetch(_url)
-                .then(r => r.json())
-                .then(d => {
-                    isCloudTmplsLoading = false;
-                    if (d.data && d.data.length > 0) {
-                        _on_add_cloud_templates.call(this, d.data);
-                        const totalPages = d.meta.pagination.pageCount;
-                        
-                        if (page_num + 1 <= totalPages) {
-                            _loadTemplates.call(this, nl, page_num, fallBack);
-                        } 
-                    } else if (d.data && d.data.length === 0 && fallBack < 2) {
-                        _loadTemplates.call(this, nl, 0, fallBack + 1);
-                    }
-                })
-                .catch (function (err) {
-                    console.error(err);
-                    if (window.utils.isWinXp) {
-                        console.warn(utils.Lang.tplErrorTLS) 
-                    }  
-                })
+        const _loadTemplates = function() {
+            // Remote cloud templates disabled; local templates only.
+            isCloudTmplsLoading = false;
         };
 
         const _resetPagination = function() {

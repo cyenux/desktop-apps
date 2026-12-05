@@ -578,7 +578,9 @@
         helpUrl = [NSString stringWithFormat:[ASCConstants appInfo:kHelpUrl], @"es/"];
     }
     
-    [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:helpUrl]];
+    if ([helpUrl length] > 0) {
+        [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:helpUrl]];
+    }
 }
 
 - (IBAction)onMenuNew:(NSMenuItem *)sender {

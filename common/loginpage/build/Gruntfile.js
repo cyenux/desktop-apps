@@ -1,6 +1,8 @@
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 module.exports = function(grunt) {
@@ -51,10 +53,10 @@ module.exports = function(grunt) {
                 overwrite: true,
                 replacements: [{
                     from: /__COMPANY_NAME__/g,
-                    to: process.env.COMPANY_NAME || 'Euro-Office'
+                    to: process.env.COMPANY_NAME || 'Halo Business'
                 }, {
                     from: /__HELP_URL__/g,
-                    to: process.env.HELP_URL || 'https://github.com/euro-office'
+                    to: process.env.HELP_URL || ''
                 }]
             },
             about: {
@@ -64,7 +66,7 @@ module.exports = function(grunt) {
                     from: /\/\*__ABOUT_HTML__\*\/.*;$/m,
                     to: () => '/*__ABOUT_HTML__*/' + require('child_process').execFileSync('node',
                             [process.env.ABOUT_HTML_SCRIPT || require('path').resolve(__dirname, '../../../../web-apps/build/about-html.mjs')],
-                            {encoding: 'utf8'})
+                            {encoding: 'utf8', env: Object.assign({}, process.env, {THEME: process.env.THEME || 'halo-office'})})
                         .replace(/target=\\"_blank\\" class=\\"external\\"/g, 'target=\\"popup\\" class=\\"link\\" draggable=\\"false\\"') + ';'
                 }]
             }

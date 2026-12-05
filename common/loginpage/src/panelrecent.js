@@ -35,7 +35,9 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
+ * SPDX-FileCopyrightText: Halo Business
  * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 
@@ -64,12 +66,10 @@
 
 
 		//language=HTML
-        const helpLink = `<a l10n class="link" href="__HELP_URL__" target="popup">${_lang.textHelpCenter}</a>`;
 		const welcomeBannerTemplate = !localStorage.getItem('welcome') ? `
             <div id="area-welcome">
                 <h2 l10n>${_lang.welWelcome}</h2>
                 <p l10n class="text-normal">${_lang.welDescr}</p>
-                <p l10n class="text-normal">${_lang.welNeedHelp.replace('$1', helpLink)}</p>
             </div>` : '';
 
         //language=HTML

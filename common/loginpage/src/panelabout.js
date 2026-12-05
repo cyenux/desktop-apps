@@ -112,8 +112,6 @@
                             <div class="box-copyright">
                                 <div id='id-features-available' l10n>${_lang.aboutProFeaturesAvailable}</div>
                                 ${_opts.edition}
-                                <div class="about-field"><a class="ver-changelog link" draggable='false' target="popup" href=${_opts.changelog} l10n>${_lang.aboutChangelog}</a></div>
-                                <a class="ver-site link about-field" target="popup" href="${_opts.link}">${_opts.site}</a>
                                 <div class="about-legal">${_about.legal}</div>
                                 ${utils.isMacOS ? '' : `<div class="about-legal">${_lgplNotice}</div>`}
                             </div>                    
@@ -158,10 +156,6 @@
                     delete args.opts;
                 }
 
-                if (args.opts) {
-                    !args.opts.site && (args.opts.site = utils.skipUrlProtocol(args.opts.link));
-                }
-
                 if (!this.view) {
                     this.view = new ViewAbout(args);
                     this.view.args = args;
@@ -172,10 +166,6 @@
                     if ( !!args.opts && !!args.opts.edition ) {
                         $('#idx-ver-edition', this.view.$body).html(args.opts.edition);
                     }
-                }
-
-                if ( args.opts ) {
-                    this.view.$body.find('.ver-changelog')[!!args.opts.changelog?'show':'hide']();
                 }
 
                 if ( !!features && features.length )

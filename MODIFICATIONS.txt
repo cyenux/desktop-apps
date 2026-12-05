@@ -1,7 +1,32 @@
-This program is based on the original ONLYOFFICE software developed by Ascensio System SIA.
-See LICENSE for the licence terms.
+Halo Office is modified software based on Euro-Office and ONLYOFFICE Desktop Editors,
+originally developed by Ascensio System SIA (2009-2026) and modified by the
+Euro-Office contributors (2025-2026), and further modified by Halo Business (2026).
+
+Licensed under the GNU Affero General Public License v3 (AGPL-3.0) with additional
+terms under Section 7. See LICENSE and NOTICE for the full license terms and
+third-party library notices.
+
+No trademark rights are granted under this License. Halo Office and Halo Business
+are not affiliated with Ascensio System SIA or Euro-Office.
+
+The complete corresponding source code is available upon request from Halo Business
+in accordance with AGPL-3.0 and LGPL.
 
 Modifications to desktop-apps
-The modifications made by the Euro-Office contributors are listed, with their dates, in the
-git history: https://github.com/Euro-Office/desktop-apps/commits
-Release packages ship the full dated record as MODIFICATIONS.txt.
+-----------------------------
+2026-12-05 (Halo Business):
+- Rebranded desktop-apps to Halo Office by Halo Business, including application
+  icons, installers, desktop entries, Info.plist, Bundle IDs, URL scheme
+  (`halo-office://`), Windows registry/app IDs, and cross-platform data paths.
+- Restricted supported application and start-page locales to English (`en-US`)
+  and Bahasa Indonesia (`id-ID`).
+- Locked the AI integration toggle to disabled (`disable-ai`) and removed
+  in-app update checkers (Sparkle, WinSparkle, and updater UI controls).
+- Replaced third-party cloud provider integrations with a Halo Business
+  coming-soon dialog and disabled remote cloud template fetching.
+- Removed external product/changelog/registration URLs and updated local
+  license viewing and AGPL/LGPL legal notices.
+
+2025-2026 (Euro-Office contributors):
+- Prior modifications recorded in the Euro-Office commit history; see LICENSE
+  and NOTICE for attribution.
