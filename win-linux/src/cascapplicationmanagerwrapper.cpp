@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 
@@ -405,34 +406,6 @@ bool CAscApplicationManagerWrapper::processCommonEvent(NSEditorApi::CAscCefMenuE
 //            RELEASEINTERFACE(event);
             return true;
         } else
-#ifdef _UPDMODULE
-        if ( !(cmd.find(L"updates:action") == std::wstring::npos) ) {   // params: check, download, install, abort
-            if (m_pUpdateManager) {
-                CNotification::instance().clear();
-                const QString params = QString::fromStdWString(pData->get_Param());
-                if (params == "check") {
-                    m_pUpdateManager->checkUpdates(true);
-                } else
-                if (params == "download") {
-                    m_pUpdateManager->loadUpdates();
-                } else
-                if (params == "install") {
-                    m_pUpdateManager->installUpdates();
-                } else
-                if (params == "abort") {
-                    m_pUpdateManager->cancelLoading();
-                }
-                return true;
-            }
-        } else
-#endif
-#ifdef _EO_UPDATER
-        if ( cmd.compare(L"updates:action") == 0 ) {    // the About panel's button
-            if ( pData->get_Param() == L"check" )
-                WinSparkle::checkWithUi();
-            return true;
-        } else
-#endif
         if ( cmd.compare(L"title:button") == 0 ) {
             map<int, CCefEventsGate *>::const_iterator it = m_receivers.find(event->get_SenderId());
             if ( it != m_receivers.cend() ) {
@@ -1204,26 +1177,6 @@ void CAscApplicationManagerWrapper::onDocumentReady(int uid)
     if (!runOnce) {
         runOnce = true;
         m_private->m_notificationSupported = CNotification::instance().init();
-    }
-#endif
-
-#ifdef _UPDMODULE
-    if (!m_pUpdateManager) {
-        m_pUpdateManager = new CUpdateManager(this);
-        m_pUpdateManager->setServiceLang();
-        m_pUpdateManager->launchIntervalStartTimer();
-    }
-    if (uid < 0) {
-        QTimer::singleShot(50, this, [=]() {
-            m_pUpdateManager->refreshStartPage();
-        });
-    }
-#endif
-#ifdef _EO_UPDATER
-    static bool updaterStarted = false;
-    if (!updaterStarted) {
-        updaterStarted = true;
-        WinSparkle::init();
     }
 #endif
 
@@ -2099,15 +2052,9 @@ bool CAscApplicationManagerWrapper::applySettings(const wstring& wstrjson)
         }
 
         if ( objRoot.contains("useai") ) {
-            setUserSettings(L"disable-ai", objRoot["useai"].toBool(true) ? L"0" : L"1");
+            setUserSettings(L"disable-ai", L"1");
         }
 
-#ifdef _UPDMODULE
-        if ( objRoot.contains("autoupdatemode") ) {
-            if (m_pUpdateManager)
-                m_pUpdateManager->setNewUpdateSetting(objRoot["autoupdatemode"].toString());
-        }
-#endif
         if (objRoot.contains("restart") && objRoot["restart"].toBool()) {
             QTimer::singleShot(500, this, [=]() {
                 if (MODAL_RESULT_YES == CMessage::showMessage(mainWindow(), tr("You must restart the application for the settings to take effect."),

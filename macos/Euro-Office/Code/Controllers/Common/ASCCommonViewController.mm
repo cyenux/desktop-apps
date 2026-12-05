@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 //
@@ -1118,8 +1119,9 @@
     }
     
     CAscApplicationManager * appManager = [NSAscApplicationWorker getAppManager];
+    appManager->GetUserSettings()->Set(L"disable-ai", L"1");
     bool usegpu = !(appManager->GetUserSettings()->Get(L"disable-gpu") == L"1"),
-    useai = !(appManager->GetUserSettings()->Get(L"disable-ai") == L"1"),
+    useai = false,
     editorinwindow = appManager->GetUserSettings()->Get(L"editor-window-mode") == L"1",
     detectkeyboard = !(appManager->GetUserSettings()->Get(L"spell-check-input-mode") == L"0");
     [json_langs setValue:@(usegpu) forKey:@"usegpu"];

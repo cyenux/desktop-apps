@@ -31,6 +31,8 @@
  * Public License v3.
  *
  * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 
@@ -203,42 +205,7 @@
                                                 </section>
                                             </div>
                                         </div>
-                                        <div class='settings-field' id="opts-checkupdate" style='display:none;'>
-                                            <label class='sett__caption' l10n>${_lang.settCheckUpdates}</label>
-                                            <div class='sett--label-lift-top hbox'>
-                                                <section class='box-cmp-select'>
-                                                    <select class='combobox'>
-                                                        <option value='never' l10n>${_lang.settOptCheckNever}</option>
-                                                        <option value='day' l10n>${_lang.settOptCheckDay}</option>
-                                                        <option value='week' l10n>${_lang.settOptCheckWeek}</option>
-                                                    </select>
-                                                </section>
-                                            </div>
-                                        </div>
-                                        <div class='settings-field' id="opts-autoupdate-mode" style='display:none;'>
-                                            <label class='sett__caption' l10n>${_lang.settAUpdateMode}</label>
-                                            <div class='sett--label-lift-top hbox'>
-                                                <section class='box-cmp-select'>
-                                                    <select class='combobox subtext-bottom'>
-                                                        <option data-subtext="${_lang.settOptDescAUpdateSilent}" value='silent' l10n>${_lang.settOptAUpdateSilent}</option>
-                                                        <option data-subtext="${_lang.settOptDescAUpdateAsk}" value='ask' l10n>${_lang.settOptAUpdateAsk}</option>
-                                                        <option data-subtext="${_lang.settOptDescDisabled}" value='disabled' l10n>${_lang.settOptAUpdateDisabled}</option>
-                                                    </select>
-                                                </section>
-                                            </div>
-                                        </div>
-                                        <div class='settings-field' id="opts-autoupdate" style='display:none;'>
-                                            <label class='sett__caption' l10n>${_lang.settCheckUpdates}</label>
-                                            <div class='sett--label-lift-top hbox'>
-                                                <section class='box-cmp-select'>
-                                                    <select class='combobox'>
-                                                        <option value='ask' l10n>${_lang.settOptEnabled}</option>
-                                                        <option value='disabled' l10n>${_lang.settOptDisabled}</option>
-                                                    </select>
-                                                </section>
-                                            </div>
-                                        </div>
-                                        <div class='settings-field' id="opts-ui-theme" style='display:none;'>
+                                         <div class='settings-field' id="opts-ui-theme" style='display:none;'>
                                             <label class='sett__caption' l10n>${_lang.settUITheme}</label>
                                             <div class='sett--label-lift-top hbox'>
                                                 <section class='box-cmp-select'>
@@ -275,8 +242,8 @@
                                             </section>
                                         </div>
                                         <div class='settings-field' style='display:none;'>
-                                            <section class='switch-labeled hbox' id='sett-box-use-ai'>
-                                                <input type="checkbox" class="checkbox" id="sett-use-ai">
+                                            <section class='switch-labeled hbox' id='sett-box-use-ai' style='opacity: 0.5; pointer-events: none;'>
+                                                <input type="checkbox" class="checkbox" id="sett-use-ai" disabled>
                                                 <label for="sett-use-ai" class='sett__caption' l10n>${_lang.settUseAI} *</label>
                                             </section>
                                         </div>
@@ -327,8 +294,7 @@
             $optsUIScaling,
             $optsUITheme,
             $optsSpellcheckMode,
-            $optsLaunchMode,
-            $optsAutoupdateMode;
+            $optsLaunchMode;
         let $chGpu,
             $chUseAI;
         let appSettings;
@@ -425,15 +391,6 @@
                     }
                 }
 
-                let $optsupdatesrate = $('#opts-checkupdate', $panel);
-                if ( $optsupdatesrate.is(':visible') ) {
-                    let $combo = $('select', $optsupdatesrate);
-
-                    _new_settings.checkupdatesrate = $combo.val();
-                    _new_settings.checkupdatesinterval = $combo.val();
-                    $combo.selectpicker('refresh');
-                }
-
                 if ( $optsUIScaling ) {
                     _new_settings.uiscaling = $optsUIScaling.val();
                     $optsUIScaling.selectpicker('refresh');
@@ -456,11 +413,6 @@
                     $optsLaunchMode.selectpicker('refresh');
                 }
 
-                if ( $optsAutoupdateMode ) {
-                    _new_settings.autoupdatemode = $optsAutoupdateMode.val();
-                    $optsAutoupdateMode.selectpicker('refresh');
-                }
-
                 if ( $optsSpellcheckMode ) {
                     _new_settings.spellcheckdetect = $optsSpellcheckMode.val();
                     $optsSpellcheckMode.selectpicker('refresh');
@@ -476,12 +428,8 @@
                 }
 
                 if ( $chUseAI ) {
-                    _new_settings.useai = $chUseAI.prop("checked");
-
-                    if ( appSettings.useai != _new_settings.useai ) {
-                        _new_settings.restart = true;
-                        appSettings.useai = _new_settings.useai;
-                    }
+                    $chUseAI.prop('checked', false).prop('disabled', true);
+                    _new_settings.useai = false;
                 }
 
                 sdk.command("settings:apply", JSON.stringify(_new_settings));
@@ -669,30 +617,6 @@
                             });
                         }
 
-                        if ( !!appSettings.updates ) {
-                            if ( appSettings.updates.mode !== undefined ) {
-                                ($optsAutoupdateMode = ($('#opts-autoupdate-mode', $panel).show().find('select')))
-                                // ($optsAutoupdateMode = ($('#opts-autoupdate', $panel).show().find('select')))
-                                    .val(appSettings.updates.mode)
-                                    .selectpicker().on('change', e => {
-                                        $btnApply.isdisabled() && $btnApply.disable(false);
-                                    });
-                            }
-
-                            if ( appSettings.updates.interval !== undefined ) {
-                                let $settnode = $('#opts-checkupdate', $panel);
-
-                                if ( !$settnode.is(':visible') ) {
-                                    $settnode.show();
-                                    $('select', $settnode)
-                                        .val(appSettings.updates.interval)
-                                        .selectpicker().on('change', e => {
-                                            $btnApply.isdisabled() && $btnApply.disable(false);
-                                        });
-                                }
-                            }
-                        }
-
                         if ( appSettings.usegpu !== undefined ) {
                             $chGpu = $('#sett-box-gpu-mode', $panel).parent().show().find('#sett-gpu-mode');
                             $chGpu.prop('checked', !!appSettings.usegpu)
@@ -701,13 +625,9 @@
                                 });
                         }
 
-                        if ( appSettings.useai !== undefined ) {
-                            $chUseAI = $('#sett-box-use-ai', $panel).parent().show().find('#sett-use-ai');
-                            $chUseAI.prop('checked', !!appSettings.useai)
-                                .on('change', e => {
-                                    $btnApply.isdisabled() && $btnApply.disable(false);
-                                });
-                        }
+                        $chUseAI = $('#sett-box-use-ai', $panel).parent().show().find('#sett-use-ai');
+                        $chUseAI.prop('checked', false).prop('disabled', true);
+                        $('#sett-box-use-ai', $panel).css({opacity: 0.5, pointerEvents: 'none'});
                     }
 
                     if ( appSettings.rtl !== undefined ) {
@@ -747,19 +667,6 @@
                             $label.hide();
                             appSettings.locale.restart = false;
                         }
-                    }
-                } else
-                if (/updates/.test(cmd)) {
-                    // TODO: will be deprecated soon
-                    let $settnode = $('#opts-checkupdate', $panel),
-                        $combo = $('select', $settnode);
-
-                    $combo.val(param);
-
-                    if ( !$settnode.is(':visible') ) {
-                        $settnode.show();
-                        $combo.selectpicker();
-                        $combo.on('change', _on_autoupdate_change.bind(this));
                     }
                 }
             } else
@@ -835,10 +742,6 @@
         }
 
         function _on_lang_changed(ol,nl) {
-            $('option[value=silent]', this.view.$panel).attr('data-subtext', utils.Lang.settOptDescAUpdateSilent);
-            $('option[value=ask]', this.view.$panel).attr('data-subtext', utils.Lang.settOptDescAUpdateAsk);
-            $('option[value=disabled]', this.view.$panel).attr('data-subtext', utils.Lang.settOptDescDisabled);
-
             const l10n = {
                 'theme-system': {
                     text: utils.Lang.settOptThemeSystem,

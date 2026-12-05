@@ -1,4 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Euro-Office contributors
+# SPDX-FileCopyrightText: 2026 Halo Business
+# Modified by Halo Business, see MODIFICATIONS.txt
 # SPDX-License-Identifier: AGPL-3.0-only
 
 # The application's sources and the platform libraries they need, shared by
@@ -103,31 +105,11 @@ set(COMMON_SOURCES
 )
 
 
-# 5. Conditional Updates Module
-if(NOT BUILD_XP AND UPDMODULE)
-    add_definitions(-D_UPDMODULE)
-    list(APPEND COMMON_HEADERS src/cupdatemanager.h extras/update-daemon/src/classes/csocket.h)
-    list(APPEND COMMON_SOURCES src/cupdatemanager.cpp extras/update-daemon/src/classes/csocket.cpp)
-    include_directories(${CMAKE_CURRENT_LIST_DIR}/extras/update-daemon/src/classes)
-endif()
-
-# In-app updates through WinSparkle (core's winsparkle target). Enabled by
-# giving the appcast URL and the EdDSA public key its updates are signed with.
-set(EO_UPDATE_FEED_URL "" CACHE STRING "Appcast URL for in-app updates (Windows); empty disables them")
-set(EO_UPDATE_PUBLIC_KEY "" CACHE STRING "Base64 EdDSA public key the appcast's updates are signed with")
-set(EO_UPDATE_VERSION "" CACHE STRING "Version compared with the appcast's sparkle:version (default: FileVersion)")
-if(WIN32 AND EO_UPDATE_FEED_URL)
-    if(NOT EO_UPDATE_PUBLIC_KEY)
-        message(FATAL_ERROR "EO_UPDATE_FEED_URL needs EO_UPDATE_PUBLIC_KEY")
-    endif()
-    if(UPDMODULE)
-        message(FATAL_ERROR "EO_UPDATE_FEED_URL and UPDMODULE are two different updaters; pick one")
-    endif()
-    set(EO_UPDATER ON)
-    add_definitions(-D_EO_UPDATER)
-    list(APPEND COMMON_HEADERS src/cwinsparkle.h)
-    list(APPEND COMMON_SOURCES src/cwinsparkle.cpp)
-endif()
+# 5. Conditional Updates Module (disabled for Halo Office)
+set(EO_UPDATE_FEED_URL "" CACHE STRING "Disabled for Halo Office" FORCE)
+set(EO_UPDATE_PUBLIC_KEY "" CACHE STRING "Disabled for Halo Office" FORCE)
+set(EO_UPDATE_VERSION "" CACHE STRING "Disabled for Halo Office" FORCE)
+set(EO_UPDATER OFF)
 
 # 6. Platform Specific Logic
 if(WIN32)

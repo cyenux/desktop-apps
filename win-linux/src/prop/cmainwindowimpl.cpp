@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 #include "cmainwindowimpl.h"
@@ -166,25 +167,11 @@ void CMainWindowImpl::refreshAboutVersion()
     GET_REGISTRY_USER(reg_user);
     _json_obj["editorwindowmode"] = reg_user.value("editorWindowMode",false).toBool();
     _json_obj["usegpu"] = !(AscAppManager::userSettings(L"disable-gpu") == L"1");
-    _json_obj["useai"] = !(AscAppManager::userSettings(L"disable-ai") == L"1");
+    AscAppManager::setUserSettings(L"disable-ai", L"1");
+    _json_obj["useai"] = false;
 
 #ifndef __OS_WIN_XP
     _json_obj["rtl"] = AscAppManager::isRtlEnabled();
-#endif
-
-    // Read update settings
-#ifdef _UPDMODULE
-    if ( Utils::updatesAllowed() ) {
-        AscAppManager::sendCommandTo(0, "updates:turn", "on");
-        _json_obj["updates"] = QJsonObject({{"mode", reg_user.value("autoUpdateMode","ask").toString()}});
-    }
-#endif
-#ifdef _EO_UPDATER
-    AscAppManager::sendCommandTo(0, "updates:turn", "on");
-    // After app:version, which creates the About panel. WinSparkle has its
-    // own dialogs; the panel only needs the button.
-    QJsonObject _update_btn{{"text", QCoreApplication::translate("CUpdateManager", "Check for updates")}, {"action", "check"}};
-    AscAppManager::sendCommandTo(SEND_TO_ALL_START_PAGE, "updates:status", Utils::stringifyJson(QJsonObject{{"button", _update_btn}}));
 #endif
 
     AscAppManager::sendCommandTo(SEND_TO_ALL_START_PAGE, "settings:init", Utils::stringifyJson(_json_obj));

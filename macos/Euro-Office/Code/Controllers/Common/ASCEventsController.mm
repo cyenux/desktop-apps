@@ -35,7 +35,8 @@
 
 /*
  * SPDX-FileCopyrightText: Euro-Office contributors
- * Modified by Euro-Office contributors, see MODIFICATIONS.txt
+ * SPDX-FileCopyrightText: Halo Business
+ * Modified by Halo Business, see MODIFICATIONS.txt
  */
 
 //
@@ -747,7 +748,7 @@ public:
 
                                 if ( [json objectForKey:@"useai"] != nil ) {
                                     CAscApplicationManager * appManager = [NSAscApplicationWorker getAppManager];
-                                    appManager->GetUserSettings()->Set(L"disable-ai", [json[@"useai"] boolValue] ? L"0" : L"1");
+                                    appManager->GetUserSettings()->Set(L"disable-ai", L"1");
                                 }
 
                                 if ( [json objectForKey:@"editorwindowmode"] != nil ) {
