@@ -390,7 +390,7 @@ bool CAscApplicationManagerWrapper::processCommonEvent(NSEditorApi::CAscCefMenuE
             m_pendingLocalFiles.clear();
 
             if ( !pendingCmds.empty() || !pendingFiles.empty() ) {
-                SKIP_EVENTS_QUEUE([this, pendingCmds, pendingFiles] () {
+                QTimer::singleShot(0, [this, pendingCmds, pendingFiles] () {
                     for ( const auto& args : pendingCmds ) {
                         handleInputCmd(args);
                     }
