@@ -19,6 +19,10 @@
                     "dest": "../deploy/index.html"
                 },
                 {
+                    "src": "../config/auth.json",
+                    "dest": "../deploy/auth-config.json"
+                },
+                {
                     "src": "../noconnect/styles.css",
                     "dest": "../deploy/noconnect.css"
                 },
@@ -67,6 +71,8 @@
                 "src": [
                     "../src/utils.js"
                     ,"../src/locale.js"
+                    ,"../src/auth-crypto.js"
+                    ,"../src/auth-gate.js"
                     ,"../src/events.js"
                     ,"../src/sdk.js"
                     ,"../src/model.js"

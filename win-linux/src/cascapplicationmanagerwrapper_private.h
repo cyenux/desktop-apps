@@ -236,6 +236,24 @@ public:
 
     auto detectDocumentOpening(const NSEditorApi::CAscCefMenuEvent& event) -> bool
     {
+        if (!m_appmanager.isAuthenticated()) {
+            switch (event.m_nType) {
+            case ASC_MENU_EVENT_TYPE_CEF_CREATETAB:
+                return true;
+            case ASC_MENU_EVENT_TYPE_CEF_EXECUTE_COMMAND: {
+                NSEditorApi::CAscExecCommand & data = *static_cast<NSEditorApi::CAscExecCommand *>(event.m_pData);
+                const std::wstring & cmd = data.get_Command();
+                if (cmd.compare(L"open:recent") == 0 || cmd.compare(L"recovery:update") == 0 ||
+                    cmd.compare(L"open:folder") == 0 || cmd.compare(L"create:new") == 0) {
+                    return true;
+                }
+                break;
+            }
+            default:
+                break;
+            }
+            return false;
+        }
         switch ( event.m_nType ) {
         case ASC_MENU_EVENT_TYPE_CEF_CREATETAB: {
             NSEditorApi::CAscCreateTab & data = *static_cast<NSEditorApi::CAscCreateTab *>(event.m_pData);

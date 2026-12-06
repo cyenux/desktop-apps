@@ -163,6 +163,7 @@ static NSString * const CEFEventNameDocumentFragmented      = @"CEF_documentFrag
 static NSString * const CEFEventNameCertificatePreview      = @"CEF_certificatePreview";
 static NSString * const CEFEventNameWebAppsEntry            = @"CEF_webAppsEntry";
 static NSString * const CEFEventNameWebTitleChanged         = @"CEF_webTitleChanged";
+static NSString * const CEFEventNameAuthSuccess             = @"CEF_authSuccess";
 
 @interface ASCConstants : NSObject
 

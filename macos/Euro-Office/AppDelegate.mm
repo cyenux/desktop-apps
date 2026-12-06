@@ -86,6 +86,8 @@
 @property (nonatomic, weak) NSWindow *dropEditorWindow;
 @property (nonatomic, assign) BOOL terminationAlreadyHandled;
 @property (nonatomic, assign) BOOL hasFilesToOpenOnLaunch;
+@property (nonatomic, assign, readwrite) BOOL isAuthenticated;
+@property (nonatomic, strong) NSMutableArray<NSDictionary *> *pendingTabRequests;
 @end
 
 @implementation AppDelegate
@@ -98,6 +100,8 @@
     }
     
     self.editorWindowControllers = [NSMutableArray array];
+    self.pendingTabRequests = [NSMutableArray array];
+    self.isAuthenticated = NO;
     
     [self updateAppAppearance];
     
@@ -134,6 +138,7 @@
     addObserverFor(CEFEventNameKeyboardDown, @selector(onCEFKeyDown:));
     addObserverFor(CEFEventNameSaveBeforSign, @selector(onCEFSaveBeforeSign:));
     addObserverFor(CEFEventNamePrintDialog, @selector(onCEFOnBeforePrintEnd:));
+    addObserverFor(CEFEventNameAuthSuccess, @selector(onCEFAuthSuccess:));
     addObserverFor(ASCEventNameRecoveryFiles, @selector(onRecoveryFiles:));
     addObserverFor(ASCEventNameEditorWindowMoving, @selector(onEditorWindowMoving:));
         
@@ -178,7 +183,7 @@
         }
     }
     
-    if (!self.hasFilesToOpenOnLaunch) {
+    if (!self.hasFilesToOpenOnLaunch || !self.isAuthenticated) {
         [self presentMainWindow];
     }
 }
@@ -532,15 +537,15 @@
         [item setTitle:[NSString stringWithFormat:NSLocalizedString(@"Quit %@", nil), productName]];
         return YES;
     } else if ([item action] == @selector(onMenuNew:)) {
-        return hasKeyWindow;
+        return hasKeyWindow && self.isAuthenticated;
     } else if ([item action] == @selector(onMenuOpen:)) {
-        return hasKeyWindow;
+        return hasKeyWindow && self.isAuthenticated;
     } else if ([item action] == @selector(onMenuSave:)) {
-        return keyWindowSupportsDocumentOperations;
+        return keyWindowSupportsDocumentOperations && self.isAuthenticated;
     } else if ([item action] == @selector(onMenuSaveAs:)) {
-        return keyWindowSupportsDocumentOperations;
+        return keyWindowSupportsDocumentOperations && self.isAuthenticated;
     } else if ([item action] == @selector(onMenuPrint:)) {
-        return keyWindowSupportsDocumentOperations;
+        return keyWindowSupportsDocumentOperations && self.isAuthenticated;
     } else if ([item action] == @selector(onShowHelp:)) {
         [item setTitle:[NSString stringWithFormat:NSLocalizedString(@"%@ Help", nil), productName]];
         return YES;
@@ -549,7 +554,7 @@
     } else if ([item action] == @selector(onMenuEULA:)) {
         return YES;
     } else if ([item action] == @selector(onPreferences:)) {
-        return YES;
+        return self.isAuthenticated;
     }
     
     return [super validateMenuItem:item];
@@ -584,7 +589,7 @@
 }
 
 - (IBAction)onMenuNew:(NSMenuItem *)sender {
-    if (100 == sender.tag) {
+    if (!self.isAuthenticated || 100 == sender.tag) {
         return;
     }
     
@@ -598,6 +603,9 @@
 }
 
 - (IBAction)onMenuOpen:(NSMenuItem *)sender {
+    if (!self.isAuthenticated) {
+        return;
+    }
     NSString * directiry = [[ASCSharedSettings sharedInstance] settingByKey:kSettingsLastOpenDirectory];
     
     if (!directiry || directiry.length < 1) {
@@ -687,6 +695,9 @@
 }
 
 - (IBAction)onPreferences:(NSMenuItem *)sender {
+    if (!self.isAuthenticated) {
+        return;
+    }
     [self presentMainWindow];
     NSWindow * mainWindow = [self getMainWindow];
     ASCCommonViewController * controller = (ASCCommonViewController *)mainWindow.contentViewController;
@@ -937,8 +948,27 @@
 #pragma mark -
 #pragma mark CEF events handlers
 
+- (void)onCEFAuthSuccess:(NSNotification *)notification {
+    self.isAuthenticated = YES;
+    if (self.pendingTabRequests.count > 0) {
+        NSArray<NSDictionary *> *queued = [self.pendingTabRequests copy];
+        [self.pendingTabRequests removeAllObjects];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            for (NSDictionary *params in queued) {
+                NSNotification *tabNote = [NSNotification notificationWithName:CEFEventNameCreateTab object:nil userInfo:params];
+                [self onCEFCreateTab:tabNote];
+            }
+        });
+    }
+}
+
 - (void)onCEFCreateTab:(NSNotification *)notification {
     if (notification && notification.userInfo) {
+        if (!self.isAuthenticated) {
+            [self.pendingTabRequests addObject:[notification.userInfo copy]];
+            [self presentMainWindow];
+            return;
+        }
         NSMutableDictionary * params = [notification.userInfo mutableCopy];
         
         if ([params[@"action"] isEqualToNumber:@(ASCTabActionCreateLocalFileFromTemplate)]) {
@@ -1233,6 +1263,10 @@
 }
 
 - (void)onCEFOnOpenLocalFile:(NSNotification *)notification {
+    if (!self.isAuthenticated) {
+        [self presentMainWindow];
+        return;
+    }
     if (notification && notification.userInfo) {
         NSString * directory = notification.userInfo[@"directory"];
         

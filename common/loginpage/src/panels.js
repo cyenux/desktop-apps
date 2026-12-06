@@ -169,8 +169,10 @@ $(document).ready(function() {
 
     setTimeout(()=>{
         if (window.sdk) {
-            window.sdk.LocalFileRecovers();
-            window.sdk.LocalFileRecents();
+            if (window.__haloAuthUnlocked !== false) {
+                window.sdk.LocalFileRecovers();
+                window.sdk.LocalFileRecents();
+            }
 
             window.sdk.execCommand('app:onready', '');
         } 
@@ -375,6 +377,11 @@ function openFile(from, model) {
 }
 
 document.getElementById('wrap').ondrop = function(e) {
+    if (window.__haloAuthUnlocked === false) {
+        e.preventDefault();
+        return false;
+    }
+
     window.sdk["DropOfficeFiles"]();
 
     e.preventDefault();
@@ -382,6 +389,12 @@ document.getElementById('wrap').ondrop = function(e) {
 }
 
 document.getElementById('wrap').ondragover = function (e) {
+    if (window.__haloAuthUnlocked === false) {
+        e.dataTransfer.dropEffect = 'none';
+        e.preventDefault();
+        return false;
+    }
+
     e.dataTransfer.dropEffect = 'copy';
 
     e.preventDefault();
@@ -389,6 +402,9 @@ document.getElementById('wrap').ondragover = function (e) {
 };
 
 $(document).on('keydown', function(e){
+    if (window.__haloAuthUnlocked === false) {
+        return;
+    }
     if ( e.ctrlKey && e.which == 79 ) {
         if ($('.action-panel').filter('.recents, .open, .welcome').is(':visible')) {
             openFile(OPEN_FILE_FOLDER, '');

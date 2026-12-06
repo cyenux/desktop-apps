@@ -246,6 +246,30 @@ module.exports = function(grunt) {
     });
 
     grunt.registerTask('compile-html', function(task){
+        var fs = require('fs');
+        var path = require('path');
+        var authConfigPath = path.resolve(__dirname, '../config/auth.json');
+        var authConfig = {};
+        if (fs.existsSync(authConfigPath)) {
+            authConfig = JSON.parse(fs.readFileSync(authConfigPath, 'utf8'));
+        }
+        if (process.env.HALO_AUTH_API_URL) {
+            authConfig.apiBaseUrl = process.env.HALO_AUTH_API_URL;
+        }
+        if (task !== 'noconnect') {
+            fs.writeFileSync(path.resolve(__dirname, '../deploy/auth-config.json'), JSON.stringify(authConfig, null, 2) + '\n', 'utf8');
+        }
+        var inlineWebpDataUri = function(relPath) {
+            var fullPath = path.resolve(__dirname, relPath);
+            if (!fs.existsSync(fullPath)) {
+                grunt.log.error().writeln('auth asset does not exist: ' + fullPath);
+                return relPath;
+            }
+            return 'data:image/webp;base64,' + fs.readFileSync(fullPath).toString('base64');
+        };
+        var loginBgUri = task !== 'noconnect' ? inlineWebpDataUri('../src/assets/auth/login-bg.webp') : '';
+        var logoGroupUri = task !== 'noconnect' ? inlineWebpDataUri('../src/assets/auth/logo-group.webp') : '';
+
         const src_ = [`../deploy/${task == 'noconnect'?'noconnect.html':'index.html'}`];
         grunt.config('replace.insert-css', {
             src: src_,
@@ -254,6 +278,10 @@ module.exports = function(grunt) {
                 from: /(\<link[^\<]+stylesheet[^\<]+href="(\w+\.css)\"\>)/g,
                 to: function(matchedWord, index, fullText, regexMatches) {
                     var css = grunt.file.read('../deploy/' + regexMatches[1]);
+                    if (task !== 'noconnect') {
+                        css = css.replace(/\.\.\/assets\/auth\/login-bg\.webp/g, loginBgUri)
+                                 .replace(/\.\.\/assets\/auth\/logo-group\.webp/g, logoGroupUri);
+                    }
                     return '<style type="text/css">' + css + '</style>';
                 }
             },{
@@ -264,6 +292,9 @@ module.exports = function(grunt) {
                     }
 
                     var script = grunt.file.read('../deploy/' + regexMatches[1]);
+                    if (task !== 'noconnect' && regexMatches[1] === 'build.min.js') {
+                        script = 'window.__HALO_AUTH_CONFIG__=' + JSON.stringify(authConfig) + ';' + script;
+                    }
                     return '<script>' + script + '</script>';
                 }
             },{

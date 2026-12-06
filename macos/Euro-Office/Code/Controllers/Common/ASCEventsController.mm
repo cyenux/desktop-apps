@@ -627,6 +627,23 @@ public:
                             [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameFilesCheck
                                                                                 object:nil
                                                                               userInfo:[[NSString stringWithstdwstring:param] dictionary]];
+                        } else if (cmd.compare(L"auth:success") == 0) {
+                            [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameAuthSuccess
+                                                                                object:nil
+                                                                              userInfo:[[NSString stringWithstdwstring:param] dictionary]];
+                        } else if (cmd.compare(L"auth:setlang") == 0) {
+                            if (NSDictionary * json = [[NSString stringWithstdwstring:param] dictionary]) {
+                                if (NSString * langId = json[@"langid"]) {
+                                    if (![[ASCLinguist appLanguageCode] isEqualToString:langId]) {
+                                        [ASCLinguist setAppLanguageCode:langId];
+                                        [[ASCEditorJSVariables instance] setParameter:@"lang" withString:[ASCLinguist appLanguageCode]];
+                                        [[ASCEditorJSVariables instance] applyParameters];
+                                        NSMutableDictionary * pluginJson = [[NSMutableDictionary alloc] initWithDictionary:@{@"lang": langId}];
+                                        CAscApplicationManager * appManager = [NSAscApplicationWorker getAppManager];
+                                        appManager->UpdatePlugins([[pluginJson jsonString] stdwstring]);
+                                    }
+                                }
+                            }
                         } else if (cmd.find(L"app:onready") != std::wstring::npos) {
                             [[NSNotificationCenter defaultCenter] postNotificationName:CEFEventNameStartPageReady
                                                                                 object:nil

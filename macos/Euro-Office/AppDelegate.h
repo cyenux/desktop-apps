@@ -56,6 +56,7 @@
 - (void)dragDetachedTab:(NSView *)cefView atScreenPoint:(NSPoint)screenPoint withEvent:(NSEvent *)event;
 
 @property (nonatomic) BOOL waitingForTerminateApp;
+@property (nonatomic, assign, readonly) BOOL isAuthenticated;
 @property (nonatomic) NSWindowController *mainWindowController;
 @property (nonatomic) NSMutableArray *editorWindowControllers;
 @property (nonatomic) NSUInteger documentNameCounter;

@@ -382,6 +382,74 @@ bool CAscApplicationManagerWrapper::processCommonEvent(NSEditorApi::CAscCefMenuE
 //            RELEASEINTERFACE(event);
             return true;
         } else
+        if ( cmd.compare(L"auth:success") == 0 ) {
+            m_bAuthenticated = true;
+            auto pendingCmds = std::move(m_pendingInputCmds);
+            m_pendingInputCmds.clear();
+            auto pendingFiles = std::move(m_pendingLocalFiles);
+            m_pendingLocalFiles.clear();
+
+            if ( !pendingCmds.empty() || !pendingFiles.empty() ) {
+                SKIP_EVENTS_QUEUE([this, pendingCmds, pendingFiles] () {
+                    for ( const auto& args : pendingCmds ) {
+                        handleInputCmd(args);
+                    }
+                    if ( m_pMainWindow ) {
+                        for ( auto opts : pendingFiles ) {
+                            m_pMainWindow->doOpenLocalFile(opts);
+                        }
+                    }
+                });
+            }
+            return true;
+        } else
+        if ( cmd.compare(L"auth:setlang") == 0 ) {
+            QJsonParseError jerror;
+            QByteArray stringdata = QString::fromStdWString(pData->get_Param()).toUtf8();
+            QJsonDocument jdoc = QJsonDocument::fromJson(stringdata, &jerror);
+            if ( jerror.error == QJsonParseError::NoError ) {
+                QJsonObject objRoot = jdoc.object();
+                if ( objRoot.contains("langid") ) {
+                    QString l = objRoot.value("langid").toString();
+                    QString currentLang = CLangater::getCurrentLangCode();
+                    if ( !l.isEmpty() && currentLang != l ) {
+                        GET_REGISTRY_USER(_reg_user)
+                        _reg_user.setValue("locale", l);
+                        bool direction_changed = (CLangater::isRtlLanguage(currentLang) != CLangater::isRtlLanguage(l));
+
+                        QJsonObject _json_obj{{"lang", l}};
+                        AscAppManager::getInstance().UpdatePlugins(Utils::stringifyJson(_json_obj).toStdWString());
+                        if ( !direction_changed )
+                            CLangater::reloadTranslations(l);
+#ifdef _UPDMODULE
+                        if ( m_pUpdateManager ) {
+                            m_pUpdateManager->setServiceLang(l);
+                        }
+#endif
+                        QString userName = QString::fromStdWString(Utils::systemUserName());
+                        QString docOpenMode;
+                        QByteArray appdataB64 = _reg_user.value("appdata").toByteArray();
+                        if ( !appdataB64.isEmpty() ) {
+                            QJsonDocument appDoc = QJsonDocument::fromJson(QByteArray::fromBase64(appdataB64));
+                            if ( appDoc.isObject() ) {
+                                QString savedUser = appDoc.object().value("username").toString();
+                                if ( !savedUser.isEmpty() )
+                                    userName = savedUser;
+                                docOpenMode = appDoc.object().value("docopenmode").toString();
+                            }
+                        }
+                        wstring params = QString("lang=%1&username=%3&location=%2")
+                                            .arg(l, Utils::systemLocationCode(), QUrl::toPercentEncoding(userName)).toStdWString();
+                        if ( docOpenMode == "view" ) {
+                            params.append(L"&mode=view");
+                        }
+                        InputArgs::set_webapps_params(params);
+                        AscAppManager::getInstance().InitAdditionalEditorParams(params);
+                    }
+                }
+            }
+            return true;
+        } else
         if ( cmd.find(L"app:onready") != std::wstring::npos ) {
             GET_REGISTRY_SYSTEM(reg_system)
             GET_REGISTRY_USER(reg_user)
@@ -922,6 +990,10 @@ CMainWindow * CAscApplicationManagerWrapper::prepareMainWindow(const QRect& r)
         additional.append(arg_portal);
     }
 
+    if (m_bAuthenticated) {
+        additional.append("&authenticated=1");
+    }
+
 #if defined(__OS_WIN_XP)
     additional.append("&osver=winxp");
 #endif
@@ -939,6 +1011,21 @@ void CAscApplicationManagerWrapper::handleInputCmd(const std::vector<wstring>& v
 {
     APP_CAST(_app);
     GET_REGISTRY_USER(reg_user);
+
+    if (!_app.isAuthenticated()) {
+        if (!vargs.empty()) {
+            _app.m_pendingInputCmds.push_back(vargs);
+        }
+        QRect _start_rect = reg_user.value("position").toRect();
+        if (!_app.m_pMainWindow) {
+            _app.m_pMainWindow = _app.prepareMainWindow(_start_rect);
+            _app.m_pMainWindow->show(reg_user.value("maximized", WindowHelper::defaultWindowMaximizeState()).toBool());
+        } else if (!_app.m_pMainWindow->isVisible() && !_app.m_pMainWindow->isSlideshowMode()) {
+            _app.m_pMainWindow->show(_app.m_pMainWindow->windowState().testFlag(Qt::WindowMaximized));
+        }
+        _app.m_pMainWindow->bringToTop();
+        return;
+    }
 
     auto check_param = [] (const wstring& line, const wstring& param) {
         return line.find(param) == 0;

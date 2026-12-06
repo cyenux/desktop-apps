@@ -123,6 +123,7 @@
     addObserverFor(CEFEventNamePortalSSO, @selector(onCEFPortalSSO:));
     addObserverFor(CEFEventNameFilesCheck, @selector(onCEFFilesCheck:));
     addObserverFor(CEFEventNameStartPageReady, @selector(onCEFStartPageReady:));
+    addObserverFor(CEFEventNameAuthSuccess, @selector(onCEFAuthSuccess:));
     addObserverFor(CEFEventNameEditorAppReady, @selector(onCEFEditorAppReady:));
     addObserverFor(CEFEventNameEditorAppActionRequest, @selector(onCEFEditorAppActionRequest:));
     addObserverFor(CEFEventNameEditorOpenFolder, @selector(onCEFEditorOpenFolder:));
@@ -163,8 +164,14 @@
 - (void)setupTabControl {
     self.tabsControl.minTabWidth = 48;
     self.tabsControl.maxTabWidth = 300;
+    AppDelegate *app = (AppDelegate *)[NSApp delegate];
+    self.tabsControl.hidden = !app.isAuthenticated;
     
     [self.tabsControl.multicastDelegate addDelegate:self];
+}
+
+- (void)onCEFAuthSuccess:(NSNotification *)notification {
+    self.tabsControl.hidden = NO;
 }
 
 - (void)setupTouchBar {
@@ -209,7 +216,12 @@
             countryCode = [NSURLQueryItem queryItemWithName:@"lang" value:[externalDelegate onAppPreferredLanguage]];
         }
         
-        loginPage.queryItems            = @[countryCode, portalAddress];
+        NSMutableArray<NSURLQueryItem *> *queryItems = [NSMutableArray arrayWithObjects:countryCode, portalAddress, nil];
+        AppDelegate *app = (AppDelegate *)[NSApp delegate];
+        if (app.isAuthenticated) {
+            [queryItems addObject:[NSURLQueryItem queryItemWithName:@"authenticated" value:@"1"]];
+        }
+        loginPage.queryItems            = queryItems;
         loginPage.scheme                = NSURLFileScheme;
         
         [self.cefStartPageView loadWithUrl:[loginPage string]];
@@ -1534,6 +1546,10 @@
 #pragma mark ASCTitleBarController Delegate
 
 - (void)onOnlyofficeButton:(id)sender {
+    AppDelegate *app = (AppDelegate *)[NSApp delegate];
+    if (!app.isAuthenticated) {
+        return;
+    }
     [self.tabView selectTabViewItemWithIdentifier:rootTabId];
     [self.tabsControl selectTab:nil];
 }

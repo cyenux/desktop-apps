@@ -62,6 +62,7 @@
 #endif
 
 #include "cthemes.h"
+#include "common/Types.h"
 
 #define SEND_TO_ALL_START_PAGE nullptr
 
@@ -132,6 +133,10 @@ private:
 
     std::shared_ptr<CThemes> m_themes;
     static bool m_rtlEnabled;
+
+    bool m_bAuthenticated = false;
+    std::vector<std::vector<std::wstring>> m_pendingInputCmds;
+    std::vector<COpenOptions> m_pendingLocalFiles;
 
 public:
     CWindowsQueue<sWinTag>& closeQueue();
@@ -221,6 +226,9 @@ public:
     static void             setRtlEnabled(bool);
     static bool             isRtlEnabled();
     static bool             notificationSupported();
+
+    bool isAuthenticated() const { return m_bAuthenticated; }
+    void queuePendingLocalFile(const COpenOptions& opts) { m_pendingLocalFiles.push_back(opts); }
 
     std::wstring GetExternalSchemeName();
     using CAscApplicationManager::GetExternalSchemeName;

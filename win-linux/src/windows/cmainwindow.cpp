@@ -412,6 +412,16 @@ void CMainWindow::dropEvent(QDropEvent *event)
 
     std::wstring::size_type nPosPluginExt = opts.wurl.rfind(L".plugin");
     std::wstring::size_type nUrlLen = opts.wurl.length();
+    if (!AscAppManager::getInstance().isAuthenticated()) {
+        if ((nPosPluginExt != std::wstring::npos) && ((nPosPluginExt + 7) == nUrlLen)) {
+            event->ignore();
+            return;
+        }
+        AscAppManager::getInstance().queuePendingLocalFile(opts);
+        event->acceptProposedAction();
+        return;
+    }
+
     if ((nPosPluginExt != std::wstring::npos) && ((nPosPluginExt + 7) == nUrlLen))
     {
         // register plugin
@@ -961,6 +971,10 @@ void CMainWindow::onPortalUITheme(int viewid, const std::wstring& json)
 
 void CMainWindow::doOpenLocalFile(COpenOptions& opts)
 {
+    if (!AscAppManager::getInstance().isAuthenticated()) {
+        AscAppManager::getInstance().queuePendingLocalFile(opts);
+        return;
+    }
     QFileInfo info(opts.url);
     if (!info.exists()) { return; }
     if (!info.isFile()) { return; }
@@ -1023,6 +1037,9 @@ void CMainWindow::onLocalFileRecent(const COpenOptions& opts)
 
 void CMainWindow::createLocalFile(const QString& name, int format)
 {
+    if (!AscAppManager::getInstance().isAuthenticated()) {
+        return;
+    }
     COpenOptions opts{name, etNewFile};
     opts.format = format;
 
