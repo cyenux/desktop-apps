@@ -46,6 +46,10 @@ AppVerName                ={#sAppName} {#sAppVerShort}
 AppVersion                ={#VERSION}
 AppId                     ={#APP_REG_UNINST_KEY}
 VersionInfoVersion        ={#VERSION}
+VersionInfoCompany        ={#sCompanyName}
+VersionInfoProductName    ={#sAppName}
+VersionInfoProductVersion ={#VERSION}
+VersionInfoCopyright      ={#sAppCopyright}
 
 AppPublisher              = {#sAppPublisher}
 AppPublisherURL           = {#sAppPublisherURL}
@@ -69,7 +73,7 @@ DisableDirPage            = auto
 AllowNoIcons              = yes
 AlwaysShowDirOnReadyPage  = yes
 UninstallDisplayIcon      = {app}\app.ico
-#if PACKAGE_EDITION == "Community" | PACKAGE_EDITION == "XP"
+#if PACKAGE_EDITION == "Community" | PACKAGE_EDITION == "Standalone" | PACKAGE_EDITION == "XP"
 UninstallDisplayName      = {#sAppName} {#sAppVerShort} ({#ARCH})
 #else
 UninstallDisplayName      = {#sAppName} ({#PACKAGE_EDITION}) {#sAppVerShort} ({#ARCH})

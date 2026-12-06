@@ -1,4 +1,4 @@
-; SPDX-FileCopyrightText: Euro-Office contributors
+﻿; SPDX-FileCopyrightText: Euro-Office contributors
 ; SPDX-FileCopyrightText: Halo Business
 ; Modified by Halo Business, see MODIFICATIONS.txt
 
